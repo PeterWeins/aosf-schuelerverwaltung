@@ -1,0 +1,91 @@
+# AO-SF Schülerverwaltung
+
+Übersicht über AO-SF-Verfahren für das Team Gemeinsames Lernen (GU-Team) der Kupferstädter Gesamtschule Stolberg (KUGESA).
+
+Konzept & Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet
+
+Stand dieser Notiz: 17.12.2026 · Version 19.0.1
+
+---
+
+## Was das Tool macht
+
+- Drei Abschnitte: Verdacht, laufendes Verfahren, Bestandsliste mit festgestelltem Bedarf
+- Jahrgänge 5–10, Förderschwerpunkte, Fristen laufender Verfahren
+- Rolle und Zuständigkeit je Jahrgang (SOPÄD, MPT, Lesezugang für Schulleitung und KOBSI)
+- Schuljahreswechsel: alle Jahrgänge rücken um eins hoch, Jg. 10 wird verabschiedet
+- Export als CSV, als JSON und als Aggregat ohne Namen
+
+Das Tool besteht aus **einer einzigen Datei** (`index.html`). Es braucht keinen Server, keine Installation und keine Anmeldung. Es ruft keine fremden Server auf, auch die Schrift ist in die Datei eingebettet.
+
+## Datenschutz
+
+Im Tool stehen besondere personenbezogene Daten (Art. 9 DSGVO, § 120 SchulG NRW).
+
+- Dieses Repository enthält **nur das Programm**, keine Schülerdaten.
+- **Niemals** eine JSON- oder CSV-Datei mit Schülerdaten in dieses Repository hochladen. Es ist öffentlich.
+- JSON-Dateien gehören in den Dateibereich des privaten Teams-Kanals des GU-Teams.
+- Für Schüler*innen möglichst Kürzel verwenden.
+
+## Wo die Daten liegen
+
+Alle Eingaben speichert der Browser der jeweiligen Person (localStorage). Das Tool sendet nichts nach außen.
+
+Daraus folgt:
+
+- Jede Person hat ihren eigenen Stand. Es gibt keinen automatischen gemeinsamen Stand.
+- Wer den Browserverlauf samt Website-Daten löscht, löscht auch die Eingaben.
+- Die Daten gehören zur **Adresse**, unter der das Tool geöffnet wird. Unter einer anderen Adresse ist das Tool leer.
+
+## Verbindung zum GU-Team-Tool
+
+Beide Tools liegen unter derselben Adresse `peterweins.github.io`. Wer beide im selben Browser öffnet, bekommt deshalb ohne weiteren Schritt:
+
+- in der Schülerverwaltung die Teamliste und die Jahrgangszuordnungen aus dem GU-Team-Tool (unter **Rolle & Zuständigkeit**),
+- im GU-Team-Tool die Summen je Jahrgang aus der Schülerverwaltung. Dabei gehen keine Namen und keine Kürzel hinüber.
+
+Wer das GU-Team-Tool nicht im selben Browser hat, lädt dort **Backup herunterladen** und liest die Datei `gu-team-state_*.json` hier über **JSON laden** ein.
+
+## Nutzung
+
+- Im Browser: die Adresse dieses Tools öffnen.
+- In Microsoft Teams: im Kanal des GU-Teams oben auf **+** → **Website** → Name „AO-SF Schülerverwaltung“ → Adresse einfügen.
+
+## Datenstand sichern und teilen
+
+- **JSON sichern** speichert den Stand in einer Datei. Wer Jahrgänge pflegt, bekommt die Wahl zwischen dem eigenen Jahrgang und dem Gesamtstand.
+- **JSON laden** liest eine Datei wieder ein. Bei geteilten Jahrgängen gleicht das Tool Datensatz für Datensatz ab; die jüngere Fassung gewinnt.
+
+Empfehlung für das Team: Jede zuständige Person sichert nach Änderungen ihren Jahrgang und legt die Datei im Teams-Kanal ab. Eine Person führt daraus den Gesamtstand zusammen und legt ihn ebenfalls dort ab. Schulleitung und KOBSI laden den Gesamtstand.
+
+Vor jedem größeren Schritt (neue Version, Umzug, Schuljahreswechsel) den Gesamtstand sichern.
+
+## Neue Version einspielen
+
+1. Alle sichern vorsorglich ihren Stand.
+2. Die neue Datei in `index.html` umbenennen.
+3. In diesem Repository die alte `index.html` ersetzen (Add file → Upload files) und speichern (Commit).
+4. Nach ein bis zwei Minuten ist die neue Version online. Die Daten in den Browsern bleiben erhalten, solange die Adresse gleich bleibt.
+
+## Umzug an eine andere Adresse
+
+Zum Beispiel vom Konto PeterWeins in eine GitHub-Organisation der Schule. Dabei ändert sich die Adresse (`…github.io/…`). Deshalb:
+
+1. Alle sichern ihren Stand **vor** dem Umzug.
+2. Repository übertragen (Settings → Transfer) und unter Settings → Pages die Veröffentlichung prüfen.
+3. Alle öffnen die **neue** Adresse und laden ihren Stand.
+4. Den Teams-Reiter auf die neue Adresse umstellen.
+
+Das GU-Team-Tool sollte zusammen umziehen. Nur unter derselben Adresse sehen sich beide Tools gegenseitig.
+
+## Verantwortung
+
+| Aufgabe | Zuständig |
+|---|---|
+| Repository verwalten | Peter Weins; nach Übergabe: Schulleitung und Schul-IT (mindestens zwei Personen) |
+| Fachliche Pflege | GU-Team |
+| Datenschutz | Datenschutzbeauftragte*r der Schule |
+
+## Lizenz
+
+MIT-Lizenz, siehe `LICENSE`. Die Schule und alle anderen dürfen das Tool dauerhaft nutzen, verändern und weitergeben, wenn der Urheberhinweis erhalten bleibt. Der Name „Le.pApP“ ist von der Lizenz nicht erfasst.
