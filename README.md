@@ -4,7 +4,7 @@
 
 Konzept & Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet
 
-Stand dieser Notiz: 17.12.2026 · Version 19.0.1
+Stand dieser Notiz: 25.12.2026 · Version 19.1.1
 
 ---
 
@@ -13,7 +13,7 @@ Stand dieser Notiz: 17.12.2026 · Version 19.0.1
 - Drei Abschnitte: Verdacht, laufendes Verfahren, Bestandsliste mit festgestelltem Bedarf
 - Jahrgänge 5–10, Förderschwerpunkte, Fristen laufender Verfahren
 - Rolle und Zuständigkeit je Jahrgang (SOPÄD, MPT, Lesezugang für Schulleitung und KOBSI)
-- Schuljahreswechsel: alle Jahrgänge rücken um eins hoch, Jg. 10 wird verabschiedet
+- Schuljahreswechsel: alle Jahrgänge rücken um eins hoch, Jg. 10 wird verabschiedet; 30 Tage lang auf demselben Gerät rücknehmbar
 - Export als CSV, als JSON und als Aggregat ohne Namen
 
 Das Tool besteht aus **einer einzigen Datei** (`index.html`). Es braucht keinen Server, keine Installation und keine Anmeldung. Es ruft keine fremden Server auf, auch die Schrift ist in die Datei eingebettet.
@@ -26,6 +26,7 @@ Im Tool stehen besondere personenbezogene Daten (Art. 9 DSGVO, § 120 SchulG NRW
 - **Niemals** eine JSON- oder CSV-Datei mit Schülerdaten in dieses Repository hochladen. Es ist öffentlich.
 - JSON-Dateien gehören in den Dateibereich des privaten Teams-Kanals des GU-Teams.
 - Für Schüler*innen möglichst Kürzel verwenden.
+- Nach einem Schuljahreswechsel bleibt der vorige Stand samt Jg. 10 bis zu 30 Tage im Browser. Gelöscht wird er, wenn das Tool danach wieder geöffnet wird.
 
 ## Wo die Daten liegen
 
@@ -44,7 +45,7 @@ Beide Tools liegen unter derselben Adresse `peterweins.github.io`. Wer beide im 
 - in der Schülerverwaltung die Teamliste und die Jahrgangszuordnungen aus dem GU-Team-Tool (unter **Rolle & Zuständigkeit**),
 - im GU-Team-Tool die Summen je Jahrgang aus der Schülerverwaltung. Dabei gehen keine Namen und keine Kürzel hinüber.
 
-Wer das GU-Team-Tool nicht im selben Browser hat, lädt dort **Backup herunterladen** und liest die Datei `gu-team-state_*.json` hier über **JSON laden** ein.
+Wer das GU-Team-Tool nicht im selben Browser hat, wählt dort **Einstellungen → Lokalen Stand als JSON exportieren** und liest die Datei `GU-Team-Stand_*.json` hier über **JSON laden** ein.
 
 ## Nutzung
 
@@ -55,6 +56,7 @@ Wer das GU-Team-Tool nicht im selben Browser hat, lädt dort **Backup herunterla
 
 - **JSON sichern** speichert den Stand in einer Datei. Wer Jahrgänge pflegt, bekommt die Wahl zwischen dem eigenen Jahrgang und dem Gesamtstand.
 - **JSON laden** liest eine Datei wieder ein. Bei geteilten Jahrgängen gleicht das Tool Datensatz für Datensatz ab; die jüngere Fassung gewinnt.
+- Gehören Datei und Tool zu verschiedenen Schuljahren, sperrt das Tool den Abgleich. Dann zuerst den Schuljahreswechsel nachholen.
 
 Empfehlung für das Team: Jede zuständige Person sichert nach Änderungen ihren Jahrgang und legt die Datei im Teams-Kanal ab. Eine Person führt daraus den Gesamtstand zusammen und legt ihn ebenfalls dort ab. Schulleitung und KOBSI laden den Gesamtstand.
 
