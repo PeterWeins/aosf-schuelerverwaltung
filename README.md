@@ -4,7 +4,7 @@
 
 Konzept & Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet
 
-Stand dieser Notiz: 25.12.2026 · Version 19.1.1
+Stand dieser Notiz: 26.12.2026 · Version 19.2
 
 ---
 
@@ -13,7 +13,7 @@ Stand dieser Notiz: 25.12.2026 · Version 19.1.1
 - Drei Abschnitte: Verdacht, laufendes Verfahren, Bestandsliste mit festgestelltem Bedarf
 - Jahrgänge 5–10, Förderschwerpunkte, Fristen laufender Verfahren
 - Rolle und Zuständigkeit je Jahrgang (SOPÄD, MPT, Lesezugang für Schulleitung und KOBSI)
-- Schuljahreswechsel: alle Jahrgänge rücken um eins hoch, Jg. 10 wird verabschiedet; 30 Tage lang auf demselben Gerät rücknehmbar
+- Schuljahreswechsel: alle Jahrgänge und Klassen rücken um eins hoch (5a wird 6a), Jg. 10 wird verabschiedet; 30 Tage lang auf demselben Gerät rücknehmbar
 - Export als CSV, als JSON und als Aggregat ohne Namen
 
 Das Tool besteht aus **einer einzigen Datei** (`index.html`). Es braucht keinen Server, keine Installation und keine Anmeldung. Es ruft keine fremden Server auf, auch die Schrift ist in die Datei eingebettet.
@@ -56,7 +56,8 @@ Wer das GU-Team-Tool nicht im selben Browser hat, wählt dort **Einstellungen �
 
 - **JSON sichern** speichert den Stand in einer Datei. Wer Jahrgänge pflegt, bekommt die Wahl zwischen dem eigenen Jahrgang und dem Gesamtstand.
 - **JSON laden** liest eine Datei wieder ein. Bei geteilten Jahrgängen gleicht das Tool Datensatz für Datensatz ab; die jüngere Fassung gewinnt.
-- Gehören Datei und Tool zu verschiedenen Schuljahren, sperrt das Tool den Abgleich. Dann zuerst den Schuljahreswechsel nachholen.
+- Gehören Datei und Tool zu verschiedenen Schuljahren, sperrt das Tool den Abgleich. Dann zuerst den Schuljahreswechsel nachholen. Wer stattdessen den ganzen Stand ersetzt, übernimmt auch das Schuljahr der Datei.
+- Sind Einträge hier jünger als die Datei, warnt das Tool vor dem Ersetzen.
 
 Empfehlung für das Team: Jede zuständige Person sichert nach Änderungen ihren Jahrgang und legt die Datei im Teams-Kanal ab. Eine Person führt daraus den Gesamtstand zusammen und legt ihn ebenfalls dort ab. Schulleitung und KOBSI laden den Gesamtstand.
 
@@ -68,6 +69,17 @@ Vor jedem größeren Schritt (neue Version, Umzug, Schuljahreswechsel) den Gesam
 2. Die neue Datei in `index.html` umbenennen.
 3. In diesem Repository die alte `index.html` ersetzen (Add file → Upload files) und speichern (Commit).
 4. Nach ein bis zwei Minuten ist die neue Version online. Die Daten in den Browsern bleiben erhalten, solange die Adresse gleich bleibt.
+
+Danach laden alle die Seite einmal neu. Bis dahin arbeitet ein offenes Fenster mit der alten Version weiter.
+
+## Neu in 19.2
+
+- Beim Schuljahreswechsel rückt die Klasse mit.
+- Löschmarken tragen das Datum der eingelesenen Datei, nicht das von heute. Spätere Änderungen anderer bleiben beim Abgleich erhalten.
+- „Abbrechen“ im Rollenfenster verwirft die Eingaben.
+- Laufende Verfahren lassen sich nach Frist sortieren; der Jahrgang folgt der eingegebenen Klasse; bei doppelt angelegten Kindern fragt das Tool nach.
+- Der Ausdruck nennt Abschnitt, Schuljahr und Stand.
+- Gestaltung nach „Ein Licht“: Erhaben heißt bedienbar, eingedrückt heißt gewählt.
 
 ## Umzug an eine andere Adresse
 

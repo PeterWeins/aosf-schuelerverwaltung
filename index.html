@@ -34,8 +34,8 @@ nicht erfasst.
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AO-SF Schülerverwaltung 19.1.1 · KUGESA</title>
-<meta name="version" content="19.1.1">
+<title>AO-SF Schülerverwaltung 19.2 · KUGESA</title>
+<meta name="version" content="19.2">
 <style>
 /* ════════════════════════════════════════════════════════════════
    AO-SF Schülerverwaltung · 19.0 Werkstatt — Kreide und Mattglas
@@ -47,6 +47,13 @@ nicht erfasst.
    Ausnahmen von Pattern 44: Tabelle, Filter und Formular folgen nur
    Schrift und Abständen; Handy.
    Logik, Speicherschlüssel und Formate sind gegenüber v18 unverändert.
+   19.2 (26.12.2026): „Ein Licht“ (K1–K6) und Familie nach
+   Pattern 45. Behoben: Klasse rückt beim Schuljahreswechsel mit;
+   Sicherung aus anderem Schuljahr bringt ihr Schuljahr mit; Löschmarken
+   beim Übernehmen tragen das Datum der Datei; Warnung, wenn hier
+   Jüngeres steht; Abbrechen im Rollenfenster verwirft; Hinweistext bei
+   fremdem Jahrgang lesbar. Neu: Sortieren nach Frist, Jahrgang folgt der
+   Klasse, Rückfrage bei doppeltem Kind, Druckkopf, Tastaturwege.
    19.1.1: Lizenzhinweis im Fuß, MIT wie im Repository.
    19.1 Werkstatt (25.12.2026): Rückfragen auf der Seite statt
    Browser-Dialoge (Teams unterdrückt sie im Website-Reiter), Abgleich
@@ -107,8 +114,8 @@ button,input,select,textarea{font-family:var(--ff-sans);font-synthesis:none}
 /* ─── TOPBAR ─────────────────────────────────────────────────── */
 .hd{
   background:linear-gradient(180deg,var(--teal-deep) 0%,var(--teal) 100%);
-  color:#F4F0E6;padding:0 24px;height:60px;flex-shrink:0;
-  display:flex;align-items:center;gap:14px;
+  color:#F4F0E6;padding:0 var(--a3);height:60px;flex-shrink:0;
+  display:flex;align-items:center;gap:var(--a2);
   border-bottom:1px solid var(--teal-d);position:relative;
 }
 .hd::after{
@@ -124,21 +131,21 @@ button,input,select,textarea{font-family:var(--ff-sans);font-synthesis:none}
 .hd-logo svg{width:26px;height:26px}
 .hd-title{font-family:var(--ff-display);font-size:var(--s0);line-height:1.2;letter-spacing:0}
 .hd-title em{font-style:normal;color:var(--terra-m)}
-.hd-sub{font-size:var(--s0);color:rgba(244,240,230,.65);margin-top:4px;letter-spacing:.02em;text-transform:uppercase;font-family:var(--ff-display)}
+.hd-sub{font-size:var(--s0);color:rgba(244,240,230,.65);margin-top:var(--a0);letter-spacing:.02em;text-transform:uppercase;font-family:var(--ff-display)}
 .hd-badge{
-  margin-left:auto;font-size:var(--s0);padding:5px 11px;border-radius:20px;white-space:nowrap;
+  margin-left:auto;font-size:var(--s0);padding:var(--a0) var(--a1);border-radius:20px;white-space:nowrap;
   background:rgba(244,240,230,.1);border:1px solid rgba(244,240,230,.18);
   color:rgba(244,240,230,.92);letter-spacing:.02em;font-family:var(--ff-display);
 }
 
 /* ─── SYNC-LEISTE ────────────────────────────────────────────── */
 .sync-bar{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  display:flex;align-items:center;gap:var(--a1);flex-wrap:wrap;
   background:var(--card);border-bottom:1px solid var(--line);
-  padding:9px 24px;font-size:var(--s0);color:var(--ink-2);line-height:1.5;
+  padding:var(--a1) var(--a3);font-size:var(--s0);color:var(--ink-2);line-height:1.5;
 }
 .sync-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:20px;
+  display:inline-flex;align-items:center;gap:var(--a0);padding:var(--a0) var(--a1);border-radius:20px;
   font-size:var(--s0);border:1px solid var(--line);background:var(--paper-2);cursor:pointer;
   font-family:var(--ff-display);letter-spacing:.02em;text-transform:uppercase;
 }
@@ -159,17 +166,17 @@ button,input,select,textarea{font-family:var(--ff-sans);font-synthesis:none}
    genug, ohne wie ein Systemabsturz auszusehen. */
 .ses-warn{
   display:none;background:var(--terra-l);border-bottom:1px solid var(--terra-m);
-  padding:11px 24px;font-size:var(--s0);color:var(--terra-d);line-height:1.55;
+  padding:var(--a1) var(--a3);font-size:var(--s0);color:var(--terra-d);line-height:1.55;
 }
-.ses-warn.on{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.ses-warn.on{display:flex;align-items:flex-start;gap:var(--a1);flex-wrap:wrap}
 .ses-warn .ses-ic{font-size:var(--s1);line-height:1.2;flex:0 0 auto}
 .ses-warn .ses-tx{flex:1 1 320px;min-width:0}
 .ses-warn strong{font-weight:600}
-.ses-warn .ses-sub{display:block;margin-top:3px;color:var(--terra-d);opacity:.82;font-size:var(--s0)}
-.ses-warn .ses-ac{flex:0 0 auto;display:flex;gap:8px;align-items:center}
+.ses-warn .ses-sub{display:block;margin-top:0;color:var(--terra-d);opacity:.82;font-size:var(--s0)}
+.ses-warn .ses-ac{flex:0 0 auto;display:flex;gap:var(--a0);align-items:center}
 .ses-warn .btn-ses{
   font-family:var(--ff-display);font-size:var(--s0);letter-spacing:.02em;text-transform:uppercase;
-  padding:7px 13px;border-radius:var(--r);cursor:pointer;
+  padding:var(--a0) var(--a1);border-radius:var(--r);cursor:pointer;
   background:var(--terra-d);color:var(--paper);border:1px solid var(--terra-d);
 }
 .ses-warn .btn-ses:hover{background:var(--terra)}
@@ -183,9 +190,9 @@ button,input,select,textarea{font-family:var(--ff-sans);font-synthesis:none}
    Absicht. Darum ist sie sichtbar und erklärt sich, statt
    Schaltflächen wortlos verschwinden zu lassen. */
 .role-pill{
-  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:var(--a0);cursor:pointer;
   font-family:var(--ff-display);font-size:var(--s0);letter-spacing:.055em;text-transform:uppercase;
-  padding:5px 12px;border-radius:999px;border:1px solid var(--line);
+  padding:var(--a0) var(--a1);border-radius:999px;border:1px solid var(--line);
   background:var(--paper);color:var(--ink-2);
 }
 .role-pill:hover{border-color:var(--ink-3);color:var(--ink)}
@@ -199,9 +206,9 @@ tr.ro td.nc{font-style:normal}
   font-family:var(--ff-display);font-size:var(--s0);letter-spacing:.05em;text-transform:uppercase;
   color:var(--ink-3);white-space:nowrap;
 }
-.zu-grid{width:100%;border-collapse:collapse;margin:6px 0 12px}
+.zu-grid{width:100%;border-collapse:collapse;margin:var(--a0) 0 var(--a1)}
 .zu-grid th,.zu-grid td{
-  text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);font-size:var(--s0);
+  text-align:left;padding:var(--a0) var(--a1);border-bottom:1px solid var(--line);font-size:var(--s0);
 }
 .zu-grid th{
   font-family:var(--ff-display);font-size:var(--s0);letter-spacing:.05em;text-transform:uppercase;
@@ -211,23 +218,23 @@ tr.ro td.nc{font-style:normal}
 .zu-grid tr.mine td{background:var(--olive-l)}
 .zu-grid input{
   width:100%;border:1px solid var(--line);border-radius:var(--r);
-  padding:5px 8px;font:inherit;font-size:var(--s0);background:var(--paper);color:var(--ink);
+  padding:var(--a0) var(--a0);font:inherit;font-size:var(--s0);background:var(--paper);color:var(--ink);
 }
 .zu-grid input:disabled{background:transparent;border-color:transparent;padding-left:0}
-.jg-chk{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 2px}
+.jg-chk{display:flex;flex-wrap:wrap;gap:var(--a0);margin:var(--a0) 0 0}
 .jg-chk label{
-  display:inline-flex;align-items:center;gap:5px;cursor:pointer;
-  border:1px solid var(--line);border-radius:var(--r);padding:5px 10px;font-size:var(--s0);
+  display:inline-flex;align-items:center;gap:var(--a0);cursor:pointer;
+  border:1px solid var(--line);border-radius:var(--r);padding:var(--a0) var(--a1);font-size:var(--s0);
 }
 .jg-chk label.on{border-color:var(--olive);background:var(--olive-l);color:var(--ink)}
 .btn-sc.urgent{
   background:var(--terra-l);border-color:var(--terra-m);color:var(--terra-d);font-weight:600;
 }
-@media(max-width:640px){.ses-warn{padding-left:14px;padding-right:14px}}
+@media(max-width:640px){.ses-warn{padding-left:var(--a2);padding-right:var(--a2)}}
 @keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
-.sync-bar .right{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.sync-bar .right{margin-left:auto;display:flex;gap:var(--a0);flex-wrap:wrap}
 .sync-bar .ico-btn{
-  padding:5px 11px;border-radius:var(--r);border:1px solid var(--line);
+  padding:var(--a0) var(--a1);border-radius:var(--r);border:1px solid var(--line);
   background:var(--card);color:var(--ink-2);cursor:pointer;font-size:var(--s0);font-family:inherit;
 }
 .sync-bar .ico-btn:hover{background:var(--paper-2)}
@@ -235,95 +242,95 @@ tr.ro td.nc{font-style:normal}
 .sync-bar .ico-btn.primary:hover{background:var(--teal-d)}
 
 /* ─── ÜBERSICHTSKARTEN ───────────────────────────────────────── */
-.wrap{max-width:1200px;width:100%;margin:0 auto;padding:0 24px}
-.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 24px 14px;max-width:1200px;margin:0 auto;width:100%}
+.wrap{max-width:1200px;width:100%;margin:0 auto;padding:0 var(--a3)}
+.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--a1);padding:var(--a2) var(--a3) var(--a2);max-width:1200px;margin:0 auto;width:100%}
 .ov-card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-  padding:16px 18px;cursor:pointer;box-shadow:var(--shadow-1);
+  padding:var(--a2) var(--a2);cursor:pointer;box-shadow:var(--shadow-1);
   position:relative;overflow:hidden;transition:border-color .15s;
 }
 .ov-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--dot-c,var(--teal))}
 .ov-card:hover{border-color:var(--teal-m)}
 .ov-card.active{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal),var(--shadow-1)}
 .ov-num{font-family:var(--ff-display);font-size:var(--s2);line-height:1;color:var(--ink);letter-spacing:-.02em}
-.ov-lbl{font-size:var(--s0);color:var(--ink-2);margin-top:8px;display:flex;align-items:center;gap:7px;letter-spacing:.02em}
+.ov-lbl{font-size:var(--s0);color:var(--ink-2);margin-top:var(--a0);display:flex;align-items:center;gap:var(--a0);letter-spacing:.02em}
 .ov-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
 /* ─── ABSCHNITTSLEISTE ───────────────────────────────────────── */
 .sec-bar{
   background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  padding:13px 24px;display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:12px;
+  padding:var(--a1) var(--a3);display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:var(--a1);
 }
 .sec-title{
   font-family:var(--ff-display);font-size:var(--s0);color:var(--teal-deep);
-  display:flex;align-items:center;gap:9px;letter-spacing:0;line-height:1.5;
+  display:flex;align-items:center;gap:var(--a1);letter-spacing:0;line-height:1.5;
 }
 .sec-title::before{content:"";width:24px;height:1.5px;background:var(--terra);flex-shrink:0}
-.sec-count{font-family:var(--ff-sans);font-size:var(--s0);color:var(--ink-2);display:block;margin-top:4px;letter-spacing:0}
+.sec-count{font-family:var(--ff-sans);font-size:var(--s0);color:var(--ink-2);display:block;margin-top:var(--a0);letter-spacing:0}
 
 /* ─── FILTERLEISTE ───────────────────────────────────────────── */
 .flt{
-  background:var(--paper-2);border-bottom:1px solid var(--line);padding:10px 24px;
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  background:var(--paper-2);border-bottom:1px solid var(--line);padding:var(--a1) var(--a3);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--a1);
 }
-.jg-lbl{font-size:var(--s0);color:var(--ink-2);margin-right:6px;text-transform:uppercase;letter-spacing:.05em;font-family:var(--ff-display)}
+.jg-lbl{font-size:var(--s0);color:var(--ink-2);margin-right:var(--a0);text-transform:uppercase;letter-spacing:.05em;font-family:var(--ff-display)}
 
 /* ─── STATISTIK ──────────────────────────────────────────────── */
 .stats{
-  background:var(--card);border-bottom:1px solid var(--line);padding:12px 24px;
-  display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+  background:var(--card);border-bottom:1px solid var(--line);padding:var(--a1) var(--a3);
+  display:flex;align-items:center;flex-wrap:wrap;gap:var(--a1);
 }
 .stats-total{
-  font-size:var(--s0);color:var(--ink-2);padding-right:14px;border-right:1px solid var(--line);
-  display:flex;align-items:baseline;gap:9px;text-transform:uppercase;letter-spacing:.05em;
+  font-size:var(--s0);color:var(--ink-2);padding-right:var(--a2);border-right:1px solid var(--line);
+  display:flex;align-items:baseline;gap:var(--a1);text-transform:uppercase;letter-spacing:.05em;
   font-family:var(--ff-display);
 }
-.stats-jg-grid{display:flex;flex-wrap:wrap;gap:6px}
+.stats-jg-grid{display:flex;flex-wrap:wrap;gap:var(--a0)}
 .stats-jg{
   display:flex;flex-direction:column;align-items:center;background:var(--paper-2);
-  border:1px solid var(--line);border-radius:var(--r);padding:6px 12px;min-width:54px;
+  border:1px solid var(--line);border-radius:var(--r);padding:var(--a0) var(--a1);min-width:54px;
 }
 .stats-jg-num{font-family:var(--ff-display);font-size:var(--s1);color:var(--ink);line-height:1}
-.stats-jg-lbl{font-size:var(--s0);color:var(--ink-2);margin-top:4px;text-transform:uppercase;letter-spacing:.04em;font-family:var(--ff-display)}
+.stats-jg-lbl{font-size:var(--s0);color:var(--ink-2);margin-top:var(--a0);text-transform:uppercase;letter-spacing:.04em;font-family:var(--ff-display)}
 .stats-jg.has-entries{border-color:var(--teal-m);background:var(--teal-l)}
 .stats-jg.has-entries .stats-jg-num{color:var(--teal-deep)}
 .stats-jg.has-entries .stats-jg-lbl{color:var(--teal)}
 .stats-frist{
-  display:flex;align-items:center;gap:7px;font-size:var(--s0);padding:6px 12px;border-radius:var(--r);
+  display:flex;align-items:center;gap:var(--a0);font-size:var(--s0);padding:var(--a0) var(--a1);border-radius:var(--r);
   border:1px solid var(--amber-m);background:var(--amber-l);color:var(--amber);line-height:1.4;
 }
 .stats-frist.krit{border-color:var(--terra-m);background:var(--terra-l);color:var(--terra-d)}
 
 /* ─── SCHALTFLÄCHEN ──────────────────────────────────────────── */
 .btn-pr{
-  padding:8px 16px;border-radius:var(--r);border:1px solid var(--teal);
+  padding:var(--a0) var(--a2);border-radius:var(--r);border:1px solid var(--teal);
   background:var(--teal);color:#F4F0E6;cursor:pointer;font-size:var(--s0);font-family:inherit;
 }
 .btn-pr:hover{background:var(--teal-d);border-color:var(--teal-d)}
 .btn-sc{
-  padding:8px 14px;border-radius:var(--r);border:1px solid var(--line);
+  padding:var(--a0) var(--a2);border-radius:var(--r);border:1px solid var(--line);
   background:var(--card);color:var(--ink-2);cursor:pointer;font-size:var(--s0);font-family:inherit;
 }
 .btn-sc:hover{background:var(--paper-2);border-color:var(--teal-m)}
 .btn-cl{
-  padding:6px 13px;border-radius:var(--r);border:1px solid var(--line);
+  padding:var(--a0) var(--a1);border-radius:var(--r);border:1px solid var(--line);
   background:transparent;color:var(--ink-2);cursor:pointer;font-size:var(--s0);font-family:inherit;
 }
 .btn-cl:hover{background:var(--paper-2)}
 .btn-yr{
-  padding:8px 14px;border-radius:var(--r);border:1.5px dashed var(--amber-m);
+  padding:var(--a0) var(--a2);border-radius:var(--r);border:1.5px dashed var(--amber-m);
   background:var(--amber-l);color:var(--amber);cursor:pointer;font-size:var(--s0);font-family:inherit;
 }
 .btn-yr:hover{border-style:solid}
 .jg-btn{
-  padding:5px 13px;border-radius:20px;border:1px solid var(--line);
+  padding:var(--a0) var(--a1);border-radius:20px;border:1px solid var(--line);
   background:var(--card);color:var(--ink-2);cursor:pointer;font-size:var(--s0);font-family:inherit;
 }
 .jg-btn:hover{border-color:var(--teal-m)}
 .jg-btn.on{background:var(--teal);color:#F4F0E6;border-color:var(--teal)}
 .srch{
-  padding:8px 13px;border-radius:var(--r);border:1px solid var(--line);
+  padding:var(--a0) var(--a1);border-radius:var(--r);border:1px solid var(--line);
   background:var(--card);color:var(--ink);font-family:inherit;font-size:var(--s0);width:200px;
 }
 .srch:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 2px rgba(44,95,93,.12)}
@@ -332,36 +339,36 @@ textarea:focus-visible,.fsp-tog:focus-visible,.ov-card:focus-visible{
   outline:2px solid var(--terra);outline-offset:2px;
 }
 .tb-mv{
-  padding:6px 11px;border-radius:6px;border:1px solid var(--teal-m);
+  padding:var(--a0) var(--a1);border-radius:6px;border:1px solid var(--teal-m);
   background:var(--teal-l);color:var(--teal-d);cursor:pointer;font-size:var(--s0);
-  font-family:inherit;margin-left:4px;
+  font-family:inherit;margin-left:var(--a0);
 }
 .tb-mv:hover{background:var(--teal);color:#F4F0E6;border-color:var(--teal)}
 .tb-ed{
-  padding:6px 11px;border-radius:6px;border:1px solid var(--line);
+  padding:var(--a0) var(--a1);border-radius:6px;border:1px solid var(--line);
   background:var(--card);color:var(--ink-2);cursor:pointer;font-size:var(--s0);
-  font-family:inherit;margin-left:4px;
+  font-family:inherit;margin-left:var(--a0);
 }
 .tb-ed:hover{background:var(--paper-2)}
 .tb-dl{
-  padding:6px 11px;border-radius:6px;border:1px solid var(--line);
+  padding:var(--a0) var(--a1);border-radius:6px;border:1px solid var(--line);
   background:transparent;color:var(--terra);cursor:pointer;font-size:var(--s0);
-  font-family:inherit;margin-left:4px;
+  font-family:inherit;margin-left:var(--a0);
 }
 .tb-dl:hover{background:var(--terra-l);border-color:var(--terra)}
 
 /* ─── TABELLE ────────────────────────────────────────────────── */
 .tw{
   background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
-  overflow-x:auto;box-shadow:var(--shadow-1);max-width:1200px;margin:16px auto 0;width:calc(100% - 48px);
+  overflow-x:auto;box-shadow:var(--shadow-1);max-width:1200px;margin:var(--a2) auto 0;width:calc(100% - 48px);
 }
 table{width:100%;border-collapse:collapse;font-size:var(--s0)}
 thead th{
-  padding:11px 15px;text-align:left;font-size:var(--s0);color:var(--ink-2);
+  padding:var(--a1) var(--a2);text-align:left;font-size:var(--s0);color:var(--ink-2);
   text-transform:uppercase;letter-spacing:.04em;background:var(--paper-2);
   border-bottom:1.5px solid var(--line);white-space:nowrap;font-family:var(--ff-display);
 }
-tbody td{padding:12px 15px;border-bottom:1px solid var(--line-soft);vertical-align:middle;line-height:1.5}
+tbody td{padding:var(--a1) var(--a2);border-bottom:1px solid var(--line-soft);vertical-align:middle;line-height:1.5}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:var(--paper-2)}
 .nc{font-size:var(--s0);color:var(--ink);font-weight:600}
@@ -373,127 +380,127 @@ tbody tr:hover td{background:var(--paper-2)}
    des GU-Team-Tools, damit beide Werkzeuge dasselbe Farbregister
    sprechen. Sieben unterscheidbare Töne im warmen Papierraum. */
 .fsp-chip{
-  display:inline-block;padding:3px 9px;border-radius:20px;font-size:var(--s0);
-  margin:1px 3px 1px 0;border:1px solid transparent;letter-spacing:.03em;
+  display:inline-block;padding:0 var(--a1);border-radius:20px;font-size:var(--s0);
+  margin:0 0 0 0;border:1px solid transparent;letter-spacing:.03em;
   font-family:var(--ff-display);
 }
 .st-chip{
-  display:inline-block;padding:4px 11px;border-radius:20px;font-size:var(--s0);
+  display:inline-block;padding:var(--a0) var(--a1);border-radius:20px;font-size:var(--s0);
   border:1px solid transparent;letter-spacing:.03em;font-family:var(--ff-display);
   text-transform:uppercase;
 }
-.frist{font-size:var(--s0);white-space:nowrap;margin-top:4px}
+.frist{font-size:var(--s0);white-space:nowrap;margin-top:var(--a0)}
 .frist.warn{color:var(--amber)}
 .frist.krit{color:var(--terra-d)}
-.frist-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.frist-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:var(--a0);vertical-align:middle}
 
 /* ─── FORMULAR ───────────────────────────────────────────────── */
 .fp{
   background:var(--card);border:1.5px solid var(--teal);border-radius:var(--r-lg);
-  max-width:1200px;margin:16px auto 0;width:calc(100% - 48px);
+  max-width:1200px;margin:var(--a2) auto 0;width:calc(100% - 48px);
   box-shadow:var(--shadow-1);scroll-margin-top:12px;overflow:hidden;
 }
 .fp-hd{
-  display:flex;justify-content:space-between;align-items:center;gap:12px;
-  padding:13px 18px;border-bottom:1px solid var(--line-soft);background:var(--teal-l);
+  display:flex;justify-content:space-between;align-items:center;gap:var(--a1);
+  padding:var(--a1) var(--a2);border-bottom:1px solid var(--line-soft);background:var(--teal-l);
 }
 .fp-hd-t{font-family:var(--ff-display);font-size:var(--s0);color:var(--teal-deep);letter-spacing:0}
-.fp-bd{padding:18px}
-.fp-ft{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line-soft);background:var(--paper-2)}
-.fld{margin-bottom:14px}
+.fp-bd{padding:var(--a2)}
+.fp-ft{display:flex;justify-content:flex-end;gap:var(--a0);padding:var(--a1) var(--a2);border-top:1px solid var(--line-soft);background:var(--paper-2)}
+.fld{margin-bottom:var(--a2)}
 .fld label{
   display:block;font-size:var(--s0);color:var(--ink-2);text-transform:uppercase;
-  letter-spacing:.05em;margin-bottom:6px;font-family:var(--ff-display);
+  letter-spacing:.05em;margin-bottom:var(--a0);font-family:var(--ff-display);
 }
 .fld input,.fld select,.fld textarea{
-  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:var(--r);
+  width:100%;padding:var(--a1) var(--a1);border:1px solid var(--line);border-radius:var(--r);
   background:var(--card);color:var(--ink);font-family:inherit;font-size:var(--s0);line-height:1.5;
 }
 .fld input:focus,.fld select:focus,.fld textarea:focus{
   outline:none;border-color:var(--teal);box-shadow:0 0 0 2px rgba(44,95,93,.12);
 }
 .fld textarea{min-height:66px;resize:vertical}
-.g3{display:grid;grid-template-columns:1fr 120px 120px;gap:12px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 120px 120px;gap:var(--a1)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:var(--a1)}
 .fsp-tog{
-  display:inline-block;padding:6px 14px;border-radius:20px;border:1px solid var(--line);
+  display:inline-block;padding:var(--a0) var(--a2);border-radius:20px;border:1px solid var(--line);
   background:var(--card);color:var(--ink-2);cursor:pointer;font-size:var(--s0);
-  margin:2px;user-select:none;font-family:var(--ff-display);letter-spacing:.03em;
+  margin:0;user-select:none;font-family:var(--ff-display);letter-spacing:.03em;
 }
 .fsp-tog:hover{border-color:var(--teal-m)}
-.empty{padding:44px;text-align:center;color:var(--ink-3);font-size:var(--s0);line-height:1.9}
-mark{background:var(--amber-l);color:var(--amber);border-radius:2px;padding:0 2px}
+.empty{padding:var(--a4);text-align:center;color:var(--ink-3);font-size:var(--s0);line-height:1.9}
+mark{background:var(--amber-l);color:var(--amber);border-radius:2px;padding:0 0}
 
 /* ─── MODAL ──────────────────────────────────────────────────── */
 .modal-overlay{
   position:fixed;inset:0;background:rgba(20,57,54,.55);z-index:1000;
-  display:flex;align-items:center;justify-content:center;padding:20px 12px;overflow-y:auto;
+  display:flex;align-items:center;justify-content:center;padding:var(--a2) var(--a1);overflow-y:auto;
   backdrop-filter:blur(2px);
 }
 .modal{
-  background:var(--card);border-radius:var(--r-lg);box-shadow:0 20px 50px rgba(20,57,54,.3);
-  max-width:540px;width:100%;padding:24px;margin:auto;
+  background:var(--card);border-radius:var(--r-lg);box-shadow:none;
+  max-width:540px;width:100%;padding:var(--a3);margin:auto;
 }
-.modal h2{font-family:var(--ff-display);font-size:var(--s0);color:var(--teal-deep);margin-bottom:14px;line-height:1.5;letter-spacing:0}
-.modal p{font-size:var(--s0);color:var(--ink-2);line-height:1.7;margin-bottom:10px}
-.modal ul{font-size:var(--s0);color:var(--ink);margin:8px 0 14px 18px;line-height:1.9}
+.modal h2{font-family:var(--ff-display);font-size:var(--s0);color:var(--teal-deep);margin-bottom:var(--a2);line-height:1.5;letter-spacing:0}
+.modal p{font-size:var(--s0);color:var(--ink-2);line-height:1.7;margin-bottom:var(--a1)}
+.modal ul{font-size:var(--s0);color:var(--ink);margin:var(--a0) 0 var(--a2) var(--a2);line-height:1.9}
 .modal .warn{
   background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--r);
-  padding:11px 14px;font-size:var(--s0);color:var(--amber);margin-bottom:14px;line-height:1.7;
+  padding:var(--a1) var(--a2);font-size:var(--s0);color:var(--amber);margin-bottom:var(--a2);line-height:1.7;
 }
-.modal-ft{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.modal-ft{display:flex;gap:var(--a0);justify-content:flex-end;margin-top:var(--a0);flex-wrap:wrap}
 
 /* ─── ASSISTENT ──────────────────────────────────────────────── */
 .wiz-overlay{
   position:fixed;inset:0;background:rgba(20,57,54,.6);z-index:9999;display:none;
-  align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;backdrop-filter:blur(2px);
+  align-items:flex-start;justify-content:center;padding:var(--a3) var(--a1);overflow-y:auto;backdrop-filter:blur(2px);
 }
 .wiz-overlay.open{display:flex}
 .wiz-box{
   background:var(--card);border-radius:14px;max-width:680px;width:100%;
-  box-shadow:0 20px 50px rgba(20,57,54,.3);overflow:hidden;margin:auto;
+  box-shadow:none;overflow:hidden;margin:auto;
 }
-.wiz-hd{background:linear-gradient(180deg,var(--teal-deep) 0%,var(--teal) 100%);color:#F4F0E6;padding:20px 24px;position:relative}
-.wiz-hd-title{font-family:var(--ff-display);font-size:var(--s0);margin-bottom:6px;padding-right:44px;line-height:1.5;letter-spacing:0}
-.wiz-hd-sub{font-size:var(--s0);opacity:.88;padding-right:44px;line-height:1.5}
+.wiz-hd{background:linear-gradient(180deg,var(--teal-deep) 0%,var(--teal) 100%);color:#F4F0E6;padding:var(--a2) var(--a3);position:relative}
+.wiz-hd-title{font-family:var(--ff-display);font-size:var(--s0);margin-bottom:var(--a0);padding-right:var(--a4);line-height:1.5;letter-spacing:0}
+.wiz-hd-sub{font-size:var(--s0);opacity:.88;padding-right:var(--a4);line-height:1.5}
 .wiz-hd-close{
   position:absolute;right:20px;top:18px;background:rgba(244,240,230,.18);border:none;
   color:#F4F0E6;width:30px;height:30px;border-radius:50%;font-size:var(--s1);cursor:pointer;
   display:flex;align-items:center;justify-content:center;line-height:1;font-family:inherit;
 }
 .wiz-hd-close:hover{background:rgba(244,240,230,.3)}
-.wiz-steps{display:flex;background:var(--teal-l);padding:12px 24px;gap:6px}
+.wiz-steps{display:flex;background:var(--teal-l);padding:var(--a1) var(--a3);gap:var(--a0)}
 .wiz-step{flex:1;height:4px;border-radius:2px;background:var(--line)}
 .wiz-step.active{background:var(--teal)}
 .wiz-step.done{background:var(--olive)}
-.wiz-body{padding:22px 24px;max-height:58vh;overflow-y:auto}
-.wiz-step-title{font-family:var(--ff-display);font-size:var(--s0);margin-bottom:9px;color:var(--teal-deep);line-height:1.5;letter-spacing:0}
-.wiz-step-sub{font-size:var(--s0);color:var(--ink-2);margin-bottom:14px;line-height:1.7}
+.wiz-body{padding:var(--a3) var(--a3);max-height:58vh;overflow-y:auto}
+.wiz-step-title{font-family:var(--ff-display);font-size:var(--s0);margin-bottom:var(--a1);color:var(--teal-deep);line-height:1.5;letter-spacing:0}
+.wiz-step-sub{font-size:var(--s0);color:var(--ink-2);margin-bottom:var(--a2);line-height:1.7}
 .wiz-input{
-  width:100%;padding:10px 12px;font-size:var(--s0);border:1px solid var(--line);
-  border-radius:var(--r);font-family:inherit;background:var(--card);margin-bottom:10px;color:var(--ink);
+  width:100%;padding:var(--a1) var(--a1);font-size:var(--s0);border:1px solid var(--line);
+  border-radius:var(--r);font-family:inherit;background:var(--card);margin-bottom:var(--a1);color:var(--ink);
 }
 .wiz-input:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 2px rgba(44,95,93,.12)}
 .wiz-input.code{font-family:'Courier New',monospace;font-size:var(--s0);letter-spacing:0}
-.wiz-label{font-size:var(--s0);margin-bottom:6px;display:block;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em;font-family:var(--ff-display)}
-.wiz-help{font-size:var(--s0);color:var(--ink-3);margin-top:-6px;margin-bottom:12px;line-height:1.65}
+.wiz-label{font-size:var(--s0);margin-bottom:var(--a0);display:block;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em;font-family:var(--ff-display)}
+.wiz-help{font-size:var(--s0);color:var(--ink-3);margin-top:calc(-1*var(--a0));margin-bottom:var(--a1);line-height:1.65}
 .wiz-help code,.wiz-info code,.wiz-warn code,.wiz-error code,.wiz-success code,.wiz-test-row code{
-  background:var(--paper-2);padding:2px 5px;border-radius:3px;
+  background:var(--paper-2);padding:0 var(--a0);border-radius:3px;
   font-family:'Courier New',monospace;font-size:var(--s0);letter-spacing:0;
 }
-.wiz-info{background:var(--teal-l);border:1px solid var(--teal-m);border-radius:var(--r);padding:11px 14px;margin-bottom:14px;font-size:var(--s0);color:var(--teal-d);line-height:1.7}
-.wiz-warn{background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--r);padding:11px 14px;margin-bottom:14px;font-size:var(--s0);color:var(--amber);line-height:1.7}
-.wiz-error{background:var(--terra-l);border:1px solid var(--terra-m);border-radius:var(--r);padding:11px 14px;margin-bottom:14px;font-size:var(--s0);color:var(--terra-d);line-height:1.7}
-.wiz-success{background:var(--olive-l);border:1px solid var(--olive-m);border-radius:var(--r);padding:11px 14px;margin-bottom:14px;font-size:var(--s0);color:var(--olive);line-height:1.7}
-.wiz-test-row{display:flex;align-items:center;gap:10px;padding:10px 13px;border-radius:var(--r);background:var(--paper-2);margin-bottom:6px;font-size:var(--s0);line-height:1.6}
+.wiz-info{background:var(--teal-l);border:1px solid var(--teal-m);border-radius:var(--r);padding:var(--a1) var(--a2);margin-bottom:var(--a2);font-size:var(--s0);color:var(--teal-d);line-height:1.7}
+.wiz-warn{background:var(--amber-l);border:1px solid var(--amber-m);border-radius:var(--r);padding:var(--a1) var(--a2);margin-bottom:var(--a2);font-size:var(--s0);color:var(--amber);line-height:1.7}
+.wiz-error{background:var(--terra-l);border:1px solid var(--terra-m);border-radius:var(--r);padding:var(--a1) var(--a2);margin-bottom:var(--a2);font-size:var(--s0);color:var(--terra-d);line-height:1.7}
+.wiz-success{background:var(--olive-l);border:1px solid var(--olive-m);border-radius:var(--r);padding:var(--a1) var(--a2);margin-bottom:var(--a2);font-size:var(--s0);color:var(--olive);line-height:1.7}
+.wiz-test-row{display:flex;align-items:center;gap:var(--a1);padding:var(--a1) var(--a1);border-radius:var(--r);background:var(--paper-2);margin-bottom:var(--a0);font-size:var(--s0);line-height:1.6}
 .wiz-test-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:var(--s0)}
 .wiz-test-icon.pending{background:var(--line);color:var(--card)}
 .wiz-test-icon.run{background:var(--amber-m);color:var(--ink);animation:pulse 1s infinite}
 .wiz-test-icon.ok{background:var(--olive);color:#F4F0E6}
 .wiz-test-icon.fail{background:var(--terra);color:#F4F0E6}
-.wiz-foot{padding:14px 24px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;background:var(--paper-2);flex-wrap:wrap}
+.wiz-foot{padding:var(--a2) var(--a3);border-top:1px solid var(--line);display:flex;gap:var(--a0);justify-content:flex-end;background:var(--paper-2);flex-wrap:wrap}
 .wiz-foot .left{margin-right:auto}
-.wiz-btn{padding:9px 16px;font-size:var(--s0);border-radius:var(--r);border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;color:var(--ink-2)}
+.wiz-btn{padding:var(--a1) var(--a2);font-size:var(--s0);border-radius:var(--r);border:1px solid var(--line);background:var(--card);cursor:pointer;font-family:inherit;color:var(--ink-2)}
 .wiz-btn:hover:not(:disabled){background:var(--paper-2)}
 .wiz-btn.primary{background:var(--teal);border-color:var(--teal);color:#F4F0E6}
 .wiz-btn.primary:hover:not(:disabled){background:var(--teal-d)}
@@ -502,8 +509,8 @@ mark{background:var(--amber-l);color:var(--amber);border-radius:2px;padding:0 2p
 /* ─── TOAST ──────────────────────────────────────────────────── */
 .toast{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
-  background:var(--teal-deep);color:#F4F0E6;padding:11px 20px;border-radius:var(--r);
-  font-size:var(--s0);box-shadow:0 6px 18px rgba(20,57,54,.35);z-index:10000;
+  background:var(--teal-deep);color:#F4F0E6;padding:var(--a1) var(--a2);border-radius:var(--r);
+  font-size:var(--s0);box-shadow:none;z-index:10000;
   opacity:0;transition:opacity .25s;pointer-events:none;
   border-left:3px solid var(--terra);max-width:90vw;text-align:center;line-height:1.5;
 }
@@ -513,22 +520,22 @@ mark{background:var(--amber-l);color:var(--amber);border-radius:2px;padding:0 2p
 
 /* ─── FUSSZEILE ──────────────────────────────────────────────── */
 .app-foot{
-  margin-top:auto;padding:18px 24px 22px;border-top:1px solid var(--line-soft);
+  margin-top:auto;padding:var(--a2) var(--a3) var(--a3);border-top:1px solid var(--line-soft);
   background:var(--paper-2);font-size:var(--s0);color:var(--ink-3);
   display:flex;justify-content:space-between;align-items:center;
-  letter-spacing:.03em;flex-wrap:wrap;gap:10px;line-height:1.8;
+  letter-spacing:.03em;flex-wrap:wrap;gap:var(--a1);line-height:1.8;
 }
 .app-foot .foot-brand{font-family:var(--ff-display);font-size:var(--s0);color:var(--teal-deep);letter-spacing:.02em}
 .app-foot .foot-brand em{font-style:normal;color:var(--terra)}
 
 /* ─── SCHMALE ANSICHT ────────────────────────────────────────── */
 @media (max-width:820px){
-  .ov{grid-template-columns:1fr;gap:8px;padding:14px}
+  .ov{grid-template-columns:1fr;gap:var(--a0);padding:var(--a2)}
   .g3,.g2{grid-template-columns:1fr}
   .srch{width:100%}
-  .hd{padding:0 14px;gap:10px}
+  .hd{padding:0 var(--a2);gap:var(--a1)}
   .hd-badge{display:none}
-  .sec-bar,.flt,.stats,.sync-bar{padding-left:14px;padding-right:14px}
+  .sec-bar,.flt,.stats,.sync-bar{padding-left:var(--a2);padding-right:var(--a2)}
   .tw,.fp{width:calc(100% - 28px)}
   .bem{max-width:none}
 }
@@ -563,7 +570,7 @@ mark{background:var(--amber-l);color:var(--amber);border-radius:2px;padding:0 2p
   --s0:.8125rem; --s1:1rem; --s2:1.625rem; --s3:2.625rem; --s4:4.25rem;
   color-scheme:light;
 }
-html{font-size:16px}
+html{font-size:var(--s1)}
 body{
   font-family:var(--ff-sans);font-size:var(--s1);line-height:1.5;letter-spacing:0;
   color:var(--ink);
@@ -585,7 +592,7 @@ body::before{display:none}
   background:var(--glas);
   -webkit-backdrop-filter:blur(22px) saturate(120%);backdrop-filter:blur(22px) saturate(120%);
   border:1px solid var(--kante);
-  box-shadow:0 18px 50px -20px var(--schatten),inset 0 1px 0 var(--kante);
+  box-shadow:inset 0 1px 0 var(--kante);
   position:relative;isolation:isolate;
 }
 .kg-glas::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
@@ -600,14 +607,14 @@ body::before{display:none}
 .kg-side{position:sticky;top:var(--a3);align-self:start;max-height:calc(100vh - 2*var(--a3));overflow-y:auto;scrollbar-width:none;
   border-radius:26px;padding:var(--a2) var(--a1);display:flex;flex-direction:column;gap:var(--a1);z-index:20}
 .kg-side::-webkit-scrollbar{display:none}
-.kg-marke{display:flex;gap:var(--a1);align-items:center;padding:2px var(--a1) var(--a2);border-bottom:1px solid var(--kante)}
+.kg-marke{display:flex;gap:var(--a1);align-items:center;padding:0 var(--a1) var(--a2);border-bottom:1px solid var(--kante)}
 .kg-marke svg{width:30px;height:30px;flex:none}
 .kg-marke b{display:block;font-weight:500;font-size:var(--s2);line-height:1.05;letter-spacing:-.02em;color:var(--krapp)}
-.kg-marke small{display:block;font-size:var(--s0);color:var(--ink-2);margin-top:4px;line-height:1.3}
+.kg-marke small{display:block;font-size:var(--s0);color:var(--ink-2);margin-top:var(--a0);line-height:1.3}
 
-.kg-nav{display:flex;flex-direction:column;gap:2px}
+.kg-nav{display:flex;flex-direction:column;gap:0}
 .kg-nav .nav-tab{
-  display:block;width:100%;text-align:left;padding:6px var(--a1);
+  display:block;width:100%;text-align:left;padding:var(--a0) var(--a1);
   border-radius:14px;border:1px solid transparent;background:none;
   font-family:var(--ff-sans);font-size:var(--s1);font-weight:400;line-height:1.3;letter-spacing:-.01em;
   color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s;
@@ -615,23 +622,23 @@ body::before{display:none}
 .kg-nav .nav-tab:hover{background:var(--glas);color:var(--ink)}
 .kg-nav .nav-tab:active{background:var(--glas2)}
 .kg-nav .nav-tab.active{background:var(--glas2);border-color:var(--kante);color:var(--krapp);font-weight:400;
-  box-shadow:0 8px 22px -12px var(--schatten)}
+  box-shadow:none}
 .kg-nav .nav-tab.einst{margin-top:var(--a1);font-size:var(--s1);color:var(--ink-2)}
 .kg-nav .nav-tab.einst.active{color:var(--krapp)}
 
 .kg-side-block{padding:var(--a1) var(--a1) 0;border-top:1px solid var(--kante);font-size:var(--s0);color:var(--ink-2);line-height:1.4}
-.kg-side-lbl{display:block;margin-bottom:6px;color:var(--ink-2)}
+.kg-side-lbl{display:block;margin-bottom:var(--a0);color:var(--ink-2)}
 .kg-side .active-bar{all:unset;display:block}
-.kg-side .active-avatars{display:flex;align-items:center;margin-left:6px;min-height:24px}
+.kg-side .active-avatars{display:flex;align-items:center;margin-left:var(--a0);min-height:24px}
 .kg-side .active-av{width:24px;height:24px;border-radius:50%;margin-left:-6px;border:2px solid var(--k1);
   display:flex;align-items:center;justify-content:center;font-size:var(--s0);font-weight:600;position:relative}
 .kg-side .active-av.online::after{content:"";position:absolute;bottom:-2px;right:-2px;width:8px;height:8px;border-radius:50%;
   background:var(--salbei);border:1.5px solid var(--k1)}
 .kg-side .active-none{font-size:var(--s0);color:var(--ink-3);font-style:italic;margin-left:-6px}
-.kg-side .topbar-pills{display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.kg-side .topbar-pills{display:flex;flex-direction:column;gap:0;align-items:flex-start}
 .kg-side .t-pill{all:unset;display:block;font-size:var(--s0);color:var(--ink-2);line-height:1.35}
 .kg-side .t-pill.highlight{color:var(--krapp)}
-.kg-side .t-pill[id="sync-pill"]{cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:1px 9px;margin-bottom:4px;
+.kg-side .t-pill[id="sync-pill"]{cursor:pointer;display:inline-flex;align-items:center;gap:var(--a0);padding:0 var(--a1);margin-bottom:var(--a0);
   border:1px solid var(--kante);border-radius:999px;background:var(--glas2);color:var(--ink)}
 .kg-side .t-pill[id="sync-pill"]:hover{border-color:var(--line)}
 .kg-side .t-pill .sync-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin:0}
@@ -653,18 +660,18 @@ body::before{display:none}
 
 .kg-kopf{margin:0}
 .kg-kicker{display:flex;justify-content:space-between;gap:var(--a2);flex-wrap:wrap;margin:0 0 var(--a2);font-size:var(--s0);color:var(--ink-2);letter-spacing:.03em}
-.kg-stand{border:1px solid var(--line);border-radius:999px;padding:0 9px;background:var(--k1)}
-.kg-title{margin:0;font-weight:400;font-size:clamp(2.4rem,5.2vw,var(--s4));line-height:1.03;letter-spacing:-.02em;color:var(--krapp);text-wrap:balance}
+.kg-stand{border:1px solid var(--line);border-radius:999px;padding:0 var(--a1);background:var(--k1)}
+.kg-title{margin:0;font-weight:400;font-size:clamp(2rem,4.6vw,var(--s3));line-height:1.03;letter-spacing:-.02em;color:var(--krapp);text-wrap:balance}
 .kg-title .sj{color:var(--ink-2);font-weight:300}
-.kg-lead{margin:var(--a3) 0 0;font-size:clamp(1.15rem,1.9vw,var(--s2));line-height:1.3;letter-spacing:-.01em;max-width:32em}
+.kg-lead{margin:var(--a2) 0 0;font-size:var(--s1);line-height:1.5;max-width:38em}
 .kg-lead b{font-weight:500;font-variant-numeric:tabular-nums}
 .kg-kopf-zeile{display:flex;gap:var(--a1);flex-wrap:wrap;align-items:center;margin-top:var(--a3)}
-.kg-kopf.kg-feld .kg-title{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.kg-kopf.kg-feld .kg-title{font-size:clamp(2rem,4.6vw,var(--s3))}
 
 .kg-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--a2) var(--a3);height:100%;align-content:space-between}
 .kg-tile{border-top:1px solid rgba(122,46,38,.25);padding-top:var(--a1)}
 .kg-big{display:block;font-weight:400;font-size:clamp(2rem,3.6vw,var(--s3));line-height:1.05;letter-spacing:-.02em;color:var(--krapp);font-variant-numeric:tabular-nums}
-.kg-lbl{font-size:var(--s0);color:var(--ink);line-height:1.35;margin-top:2px}
+.kg-lbl{font-size:var(--s0);color:var(--ink);line-height:1.35;margin-top:0}
 .kg-quelle{grid-column:1/-1;font-size:var(--s0);color:var(--ink-2);margin:0}
 
 
@@ -673,19 +680,19 @@ body::before{display:none}
 .kg-nav .nav-tab .n{font-size:var(--s0);color:var(--ink-2);font-variant-numeric:tabular-nums}
 .kg-nav .nav-tab.active .n{color:var(--krapp)}
 .kg-side .sync-pill,.kg-side .role-pill{font-family:var(--ff-sans);font-size:var(--s0);letter-spacing:0;text-transform:none;
-  padding:2px 10px;border-radius:999px;background:var(--glas2);border:1px solid var(--kante);color:var(--ink);margin-bottom:6px;max-width:100%}
+  padding:0 var(--a1);border-radius:999px;background:var(--glas2);border:1px solid var(--kante);color:var(--ink);margin-bottom:var(--a0);max-width:100%}
 .kg-side .sync-pill.error{background:var(--terra-l);border-color:var(--terra-m);color:var(--terra-d)}
 .kg-side .sync-pill.cloud{color:var(--olive)}
 .kg-side .role-pill span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.kg-side .sync-txt{display:block;margin:2px 0 6px}
-.kg-side .right{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-.kg-side .ico-btn{padding:3px 12px;border-radius:999px;border:1px solid var(--kante);background:var(--glas2);color:var(--ink);cursor:pointer;font-size:var(--s0);font-family:var(--ff-sans)}
+.kg-side .sync-txt{display:block;margin:0 0 var(--a0)}
+.kg-side .right{display:flex;flex-direction:column;gap:var(--a0);align-items:flex-start}
+.kg-side .ico-btn{padding:0 var(--a1);border-radius:999px;border:1px solid var(--kante);background:var(--glas2);color:var(--ink);cursor:pointer;font-size:var(--s0);font-family:var(--ff-sans)}
 .kg-side .ico-btn.primary{background:var(--payne);border-color:var(--payne);color:var(--papier)}
 
 .kg-inhalt > * + *{margin-top:var(--a3)}
 .kg-tiles .kg-tile{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-top:1px solid rgba(122,46,38,.25);padding-top:var(--a1);border-radius:0}
 .kg-tiles .kg-tile:hover .kg-lbl{text-decoration:underline;text-underline-offset:.15em}
-.kg-tiles .kg-tile:focus-visible{outline:3px solid var(--krapp);outline-offset:3px}
+.kg-tiles .kg-tile:focus-visible{outline:3px solid var(--akzent);outline-offset:3px}
 .kg-tiles .kg-tile.an .kg-big::after{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--krapp);margin-left:.25em;vertical-align:.5em}
 .kg-tiles .kg-tile.still{cursor:default}
 .kg-tiles .kg-tile.still .kg-big{color:var(--ink-2)}
@@ -698,10 +705,10 @@ body::before{display:none}
 .sec-bar{background:none;border:0;padding:var(--a3) var(--a3) var(--a2);align-items:flex-end}
 .sec-title{font-family:var(--ff-sans);font-weight:400;font-size:var(--s2);line-height:1.1;letter-spacing:-.01em;color:var(--krapp);display:block}
 .sec-title::before{display:none}
-.sec-count{font-size:var(--s0);color:var(--ink-2);margin-top:6px}
+.sec-count{font-size:var(--s0);color:var(--ink-2);margin-top:var(--a0)}
 .stats{background:none;border:0;border-top:1px solid var(--line-soft);padding:var(--a2) var(--a3)}
 .stats-total{font-family:var(--ff-sans);font-size:var(--s0);text-transform:none;letter-spacing:0;border-right-color:var(--line)}
-.stats-jg{background:var(--k1);border-radius:14px;padding:6px 12px}
+.stats-jg{background:var(--k1);border-radius:14px;padding:var(--a0) var(--a1)}
 .stats-jg-num{font-family:var(--ff-sans);font-size:var(--s1);font-weight:400}
 .stats-jg-lbl{font-family:var(--ff-sans);font-size:var(--s0);text-transform:none;letter-spacing:0}
 .stats-jg.has-entries{background:var(--papier);border-color:var(--payne)}
@@ -712,7 +719,7 @@ body::before{display:none}
 .jg-lbl{font-family:var(--ff-sans);font-size:var(--s0);text-transform:none;letter-spacing:0}
 .jg-btn{border-radius:999px;font-size:var(--s0);background:var(--papier)}
 .jg-btn.on{background:var(--payne);border-color:var(--payne);color:var(--papier)}
-.srch{border-radius:999px;background:var(--papier);font-size:var(--s0);padding:7px 14px}
+.srch{border-radius:999px;background:var(--papier);font-size:var(--s0);padding:var(--a0) var(--a2)}
 
 /* Tabelle und Formular als eigene Flächen */
 .tw,.fp{width:100%;max-width:none;margin:var(--a3) 0 0;border-radius:22px;box-shadow:none;background:var(--papier);border:1px solid var(--line)}
@@ -721,7 +728,7 @@ body::before{display:none}
 .fp-hd-t{font-family:var(--ff-sans);font-size:var(--s1);font-weight:400;color:var(--krapp)}
 .fp-bd{padding:var(--a3)}
 .fp-ft{background:var(--k1);padding:var(--a2) var(--a3)}
-thead th{font-family:var(--ff-sans);font-size:var(--s0);font-weight:500;text-transform:none;letter-spacing:0;background:none;color:var(--ink-2);padding:var(--a2) 15px var(--a1)}
+thead th{font-family:var(--ff-sans);font-size:var(--s0);font-weight:500;text-transform:none;letter-spacing:0;background:none;color:var(--ink-2);padding:var(--a2) var(--a2) var(--a1)}
 tbody td{font-size:var(--s1)}
 tbody tr:hover td{background:var(--k1)}
 .nc{font-size:var(--s1);font-weight:500}
@@ -746,7 +753,7 @@ tbody tr:hover td{background:var(--k1)}
 
 /* Dialoge */
 .modal-overlay,.wiz-overlay{background:rgba(237,232,223,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.modal{border-radius:26px;background:var(--papier);border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(60,55,45,.45);padding:var(--a3)}
+.modal{border-radius:26px;background:var(--papier);border:1px solid var(--line);box-shadow:none;padding:var(--a3)}
 .modal h2{font-family:var(--ff-sans);font-weight:400;font-size:var(--s2);line-height:1.1;letter-spacing:-.01em;color:var(--krapp)}
 .modal p,.modal ul{font-size:var(--s1)}
 .modal .warn{border-radius:14px;font-size:var(--s0)}
@@ -758,7 +765,7 @@ tbody tr:hover td{background:var(--k1)}
 .wiz-hd-title{font-family:var(--ff-sans);font-weight:400;font-size:var(--s2);letter-spacing:-.01em}
 .wiz-step-title{font-family:var(--ff-sans);font-weight:400;font-size:var(--s1);color:var(--krapp)}
 .wiz-steps,.wiz-foot{background:var(--k1)}
-.toast{background:var(--payne);border-left:0;border-radius:999px;padding:10px 22px;font-size:var(--s1)}
+.toast{background:var(--payne);border-left:0;border-radius:999px;padding:var(--a1) var(--a3);font-size:var(--s1)}
 .toast.error{background:var(--krapp)}
 .toast.success{background:var(--salbei)}
 
@@ -768,10 +775,10 @@ tbody tr:hover td{background:var(--k1)}
 .kg-foot details{margin-top:var(--a2)}
 .kg-foot summary{cursor:pointer;color:var(--ink)}
 .kg-foot ul{margin:var(--a1) 0 0;padding-left:1.2em}
-.kg-foot li{margin-bottom:4px}
+.kg-foot li{margin-bottom:var(--a0)}
 
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.fsp-tog:focus-visible,summary:focus-visible,a:focus-visible{
-  outline:3px solid var(--krapp);outline-offset:3px}
+  outline:3px solid var(--akzent);outline-offset:3px}
 
 /* Scharfwerden beim Eintreten (aus der Glasstudie 06.12.2026) */
 .kg-kommt{filter:blur(8px);opacity:.4;transform:translateY(10px)}
@@ -781,13 +788,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 @media (max-width:1100px){.kg-phi{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:800px){
   .kg-schale{grid-template-columns:minmax(0,1fr);padding:var(--a2);gap:var(--a2)}
-  .kg-side{top:6px;flex-direction:row;align-items:center;padding:6px 8px;border-radius:18px;gap:6px;max-height:none;overflow:visible}
-  .kg-marke{border:0;padding:0 6px 0 4px;flex:none}
+  .kg-side{top:6px;flex-direction:row;align-items:center;padding:var(--a0) var(--a0);border-radius:18px;gap:var(--a0);max-height:none;overflow:visible}
+  .kg-marke{border:0;padding:0 var(--a0) 0 var(--a0);flex:none}
   .kg-marke svg{width:24px;height:24px}
   .kg-marke b{font-size:var(--s1)}
   .kg-marke small,.kg-side-block{display:none}
   .kg-nav{flex-direction:row;overflow-x:auto;scrollbar-width:none}
-  .kg-nav .nav-tab{flex:none;width:auto;font-size:var(--s1);white-space:nowrap;padding:4px 10px}
+  .kg-nav .nav-tab{flex:none;width:auto;font-size:var(--s1);white-space:nowrap;padding:var(--a0) var(--a1)}
   .kg-feld{border-radius:16px;padding:var(--a2)}
   .kg-liste{padding:0}
   .g3,.g2{grid-template-columns:1fr}
@@ -802,19 +809,96 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 
 /* ─── 19.1 · Kennfarbe Siena und Bedienung ─── */
-:root{--eigen:#9A4A26}
 .kg-marke b,.kg-title,.kg-nav .nav-tab.active,.kg-nav .nav-tab.active .n,.kg-big,.sec-title,.fp-hd-t,.modal h2,.wiz-step-title{color:var(--eigen)}
 .fp{border-color:var(--eigen)}
 button.fsp-tog{line-height:1.4}
-.jg-chk button{display:inline-flex;align-items:center;gap:5px;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:var(--s0);background:var(--papier);color:var(--ink);text-align:left}
+.jg-chk button{display:inline-flex;align-items:center;gap:var(--a0);cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:var(--a0) var(--a1);font-size:var(--s0);background:var(--papier);color:var(--ink);text-align:left}
 .jg-chk button.on{border-color:var(--olive);background:var(--olive-l)}
 .jg-chk button.on::before{content:"✓"}
 .frueher{border-top:1px solid var(--line-soft);padding-top:var(--a1);font-size:var(--s0);color:var(--ink-2)}
 .toast{z-index:21000}
 .ui-dlg-bg{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;padding:var(--a2);background:rgba(237,232,223,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.ui-dlg{background:var(--papier);border:1px solid var(--line);border-radius:22px;max-width:32rem;width:100%;max-height:calc(100vh - 2rem);overflow-y:auto;padding:var(--a3);box-shadow:0 30px 80px -30px rgba(60,55,45,.45)}
+.ui-dlg{background:var(--papier);border:1px solid var(--line);border-radius:22px;max-width:32rem;width:100%;max-height:calc(100vh - 2rem);overflow-y:auto;padding:var(--a3);box-shadow:none}
 .ui-dlg p{margin:0 0 var(--a2);font-size:var(--s1);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .ui-dlg-ft{display:flex;gap:var(--a1);justify-content:flex-end;flex-wrap:wrap}
+
+/* ════════════════════════════════════════════════════════════════
+   EIN LICHT (Beschluss 26.12.2026, K1–K6; konventionen/gestaltung.md)
+   Das Licht steht fest oben links. Schatten trägt nur, was sich
+   bedienen lässt. Erhaben = bedienbar, eingedrückt = gewählt. Den
+   Zustand zeigen Schatten, Kontur und Kennfarbe immer zusammen.
+   Flächen, Dialoge und Bilder mit Werten bleiben ohne Schatten.
+   #ein #licht gibt es nicht: Die Namen heben nur den Rang der Regeln,
+   damit eine Stelle für alle Knöpfe gilt.
+   ════════════════════════════════════════════════════════════════ */
+:root{
+--kontur:#857E70;
+--hoch-klein:4px 5px 10px rgba(125,112,92,.34),-4px -4px 9px rgba(255,253,249,.95),inset 1px 1px 2px rgba(255,255,255,.9),inset -1px -2px 3px rgba(125,112,92,.14);
+--tief:inset 3px 4px 7px rgba(104,92,74,.42),inset -1px -1px 2px rgba(255,255,255,.55),1px 1px 1px rgba(255,255,255,.9);
+--knopf:#F1ECE2;--knopf-gold:#EFDFBA}
+:is(#ein #licht,.kg-nav .nav-tab,.btn-pr,.btn-sc,.btn-cl,.btn-yr,.tb-mv,.tb-ed,.tb-dl,.wiz-btn,.jg-btn,.fsp-tog,.jg-chk button,.ico-btn,.ses-warn .btn-ses,.kg-tiles button.kg-tile,.kg-side .role-pill,.kg-side .sync-pill,button.stats-frist){background:var(--knopf);border:1px solid var(--kontur);color:var(--tinte);box-shadow:var(--hoch-klein);cursor:pointer;opacity:1;transform:none;font-family:inherit;transition:box-shadow .12s ease,border-color .12s ease}
+:is(#ein #licht,.kg-nav .nav-tab,.btn-pr,.btn-sc,.btn-cl,.btn-yr,.tb-mv,.tb-ed,.tb-dl,.wiz-btn,.jg-btn,.fsp-tog,.jg-chk button,.ico-btn,.ses-warn .btn-ses,.kg-tiles button.kg-tile,.kg-side .role-pill,.kg-side .sync-pill,button.stats-frist):hover{background:var(--knopf);border-color:var(--tinte);color:var(--tinte);transform:none}
+:is(#ein #licht,.btn-pr,.wiz-btn.primary,.ses-warn .btn-ses:not(.ghost),.ico-btn.primary,.btn-sc.urgent),:is(#ein #licht,.btn-pr,.wiz-btn.primary,.ses-warn .btn-ses:not(.ghost),.ico-btn.primary,.btn-sc.urgent):hover{background:var(--knopf-gold);border-color:var(--eigen);color:var(--tinte);font-weight:500;box-shadow:inset 0 0 0 1px var(--eigen),4px 5px 10px rgba(125,112,92,.34),-4px -4px 9px rgba(255,253,249,.45)}
+:is(#ein #licht,.tb-dl),:is(#ein #licht,.tb-dl):hover{color:var(--krapp)}
+:is(#ein #licht,.kg-nav .nav-tab,.btn-pr,.btn-sc,.btn-cl,.btn-yr,.tb-mv,.tb-ed,.tb-dl,.wiz-btn,.jg-btn,.fsp-tog,.jg-chk button,.ico-btn,.ses-warn .btn-ses,.kg-tiles button.kg-tile,.kg-side .role-pill,.kg-side .sync-pill,button.stats-frist):active{box-shadow:var(--tief)}
+:is(#ein #licht,.kg-nav .nav-tab.active,.jg-btn.on,.jg-chk button.on,.fsp-tog[aria-pressed=true],.kg-tiles button.kg-tile.an),:is(#ein #licht,.kg-nav .nav-tab.active,.jg-btn.on,.jg-chk button.on,.fsp-tog[aria-pressed=true],.kg-tiles button.kg-tile.an):hover{background:var(--knopf);border-color:var(--eigen);color:var(--eigen);font-weight:500;box-shadow:inset 0 0 0 1px var(--eigen),var(--tief)}
+:is(#ein #licht,.kg-nav .nav-tab,.btn-pr,.btn-sc,.btn-cl,.btn-yr,.tb-mv,.tb-ed,.tb-dl,.wiz-btn,.jg-btn,.fsp-tog,.jg-chk button,.ico-btn,.ses-warn .btn-ses,.kg-tiles button.kg-tile,.kg-side .role-pill,.kg-side .sync-pill,button.stats-frist):disabled{opacity:.45;box-shadow:none;cursor:default}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;box-sizing:border-box;width:22px;height:22px;flex:none;margin:0;padding:0;border:1px solid var(--kontur);border-radius:6px;background:var(--knopf);box-shadow:var(--hoch-klein);cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle}
+input[type=checkbox]:checked{border-color:var(--eigen);box-shadow:inset 0 0 0 1px var(--eigen),var(--tief)}
+input[type=checkbox]:checked::before{content:"✓";color:var(--eigen);font-size:var(--s1);font-weight:500;line-height:1}
+:root{color-scheme:light;
+--kreide:#EDE8DF;--k1:#F6F2EA;--k2:#E6DCCB;--k3:#D5D9C6;--k4:#E8D6AE;--papier:#F4EEE2;
+--tinte:#2B2A28;--grau:#4F4B45;--linie:#D5CCBA;
+--linie-stark:2px solid var(--tinte);--linie-fein:1px solid var(--linie);
+--payne:#2F3B45;--gold:#EBD9B0;--krapp:#7A2E26;--brombeere:#6B3A5A;
+--ocker:#B8893A;--salbei:#6F8463;--schiefer:#5B6670;--tuerkis:#1B6A72;--lavendel:#5A4B93;
+--akzent:var(--tinte);
+--glas:rgba(255,255,255,.42);--glas2:rgba(255,255,255,.66);--kante:rgba(255,255,255,.78);--schatten:rgba(60,55,45,.16);
+--s0:13px;--s1:16px;--s2:26px;--s3:42px;--s4:68px;
+--a0:6px;--a1:10px;--a2:16px;--a3:26px;--a4:42px;--a5:68px;
+--eigen:#9A4A26}
+:root{--ink:var(--tinte);--ink-2:var(--grau);--line:var(--linie)}
+b,strong,th{font-weight:500}
+/* Leiste in großer Schrift, Platz für die Schatten */
+.kg-side{padding:var(--a2)}
+.kg-marke,.kg-side-block{padding-left:0;padding-right:0}
+.kg-nav{gap:var(--a1)}
+.kg-side .kg-nav .nav-tab{font-size:var(--s2);line-height:1.15;letter-spacing:-.02em;padding:var(--a0) var(--a1)}
+.kg-side .kg-nav .nav-tab .n{align-self:center}
+.kg-side .kg-nav .nav-tab.active .n{color:inherit}
+.kg-side .role-pill,.kg-side .sync-pill{padding:var(--a0) var(--a1);margin-bottom:var(--a1);min-height:32px;align-items:center}
+/* zwei Inhaltsstufen: Titel und Text */
+.sec-title,.modal h2,.wiz-hd-title{font-size:var(--s1);font-weight:500;line-height:1.5;letter-spacing:0}
+.sec-title{color:var(--tinte)}
+.sec-bar{align-items:center}
+.btn-pr,.btn-sc,.btn-cl,.btn-yr,.wiz-btn,.ses-warn .btn-ses{min-height:36px;padding:var(--a0) var(--a2);font-size:var(--s0)}
+.btn-yr{border-style:solid}
+.sec-bar>div,.fp-ft,.modal-ft,.ui-dlg-ft,.wiz-foot,.ses-warn .ses-ac{gap:var(--a2)!important}
+.jg-btn{min-height:32px;padding:0 var(--a2)}
+#jg,#fsp-row,.jg-chk{gap:var(--a1)!important}
+.fsp-tog{margin:0;min-height:36px;padding:var(--a0) var(--a2)}
+.jg-chk button{padding:var(--a0) var(--a1);min-height:36px}
+.tb-mv,.tb-ed,.tb-dl{min-height:30px;padding:0 var(--a1);margin-left:var(--a1)}
+button.stats-frist{font-family:inherit;padding:var(--a0) var(--a2)}
+button.stats-frist.krit{color:var(--krapp)}
+.kg-tiles button.kg-tile{all:revert;box-sizing:border-box;text-align:left;font-family:inherit;border-radius:14px;padding:var(--a1) var(--a2);--knopf:var(--knopf-gold);--hoch-klein:4px 5px 10px rgba(125,112,92,.34),-4px -4px 9px rgba(255,253,249,.45)}
+.kg-tiles .kg-tile.an .kg-big::after{display:none}
+.kg-tiles .kg-tile.still{padding:var(--a1) var(--a2)}
+.kg-tiles{align-content:stretch}
+.fld input,.fld select,.fld textarea,.srch,.wiz-input,.zu-grid input,#ro-name{border-color:var(--kontur)!important}
+.fp-hd-t{font-weight:500}
+.modal,.wiz-box,.ui-dlg{border-color:var(--kontur)}
+.stats-jg{border-radius:10px}
+.kg-foot{border-top:var(--linie-stark)}
+.kg-foot a,.modal a{color:var(--akzent)!important}
+.frueher{overflow:visible}
+.fsp-chip{margin-right:var(--a0)}
+.druckkopf{display:none}
+@media (max-width:800px){.kg-side .kg-nav .nav-tab{font-size:var(--s1);min-height:36px;align-items:center}.kg-nav{padding:var(--a1);margin:calc(-1*var(--a1)) 0}.tb-mv,.tb-ed,.tb-dl{min-height:36px}}
+@media print{.druckkopf{display:block;margin:0 0 var(--a2);font-size:var(--s1);font-weight:500}.kg-liste{display:none!important}}
+
+@media (prefers-contrast:more){:root{--kontur:var(--tinte)}}
+@media print{:is(#ein #licht,.kg-nav .nav-tab,.btn-pr,.btn-sc,.btn-cl,.btn-yr,.tb-mv,.tb-ed,.tb-dl,.wiz-btn,.jg-btn,.fsp-tog,.jg-chk button,.ico-btn,.ses-warn .btn-ses,.kg-tiles button.kg-tile,.kg-side .role-pill,.kg-side .sync-pill,button.stats-frist),input[type=checkbox]{box-shadow:none!important}}
 </style>
 </head>
 <body>
@@ -825,13 +909,13 @@ button.fsp-tog{line-height:1.4}
 <aside class="kg-side kg-glas" id="sidekick" aria-label="Abschnitte der AO-SF-Übersicht">
   <div class="kg-marke">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M 16 4 A 12 12 0 1 0 24 26.5" fill="none" stroke="#2F3B45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="26.5" r="2" fill="#7A2E26"/></svg>
-    <div><b>AO-SF</b><small>Schülerverwaltung · 19.1.1 Werkstatt</small></div>
+    <div><b>AO-SF</b><small>Schülerverwaltung · 19.2</small></div>
   </div>
   <nav class="kg-nav" id="kg-nav" aria-label="Abschnitte"></nav>
   <div class="kg-side-block" id="sync-bar">
     <span class="kg-side-lbl">Rolle</span>
     <span class="role-pill offen" id="role-pill" onclick="openRoleModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoleModal()}" title="Rolle und zuständige Jahrgänge festlegen"><span class="dot"></span><span id="role-pill-tx">Rolle festlegen</span></span>
-    <span class="kg-side-lbl" style="margin-top:6px">Speicher</span>
+    <span class="kg-side-lbl" style="margin-top:var(--a0)">Speicher</span>
     <span class="sync-pill local" id="sync-pill" onclick="spOpenSettings()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();spOpenSettings()}">
       <span class="dot lc"></span><span id="sync-pill-label">lokal</span>
     </span>
@@ -864,12 +948,12 @@ button.fsp-tog{line-height:1.4}
 <section class="kg-feld kg-liste" id="abschnitt">
 <div class="sec-bar">
   <span class="sec-title" id="sec-title"></span>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+  <div style="display:flex;gap:var(--a0);flex-wrap:wrap;">
     <button class="btn-sc" onclick="exportCSV()" title="Exportiert genau die aktuell angezeigten Zeilen (Jahrgangsfilter und Suche wirken mit)">CSV exportieren</button>
-    <button class="btn-sc" onclick="exportAggregiert()" title="Nur Zahlen und Förderschwerpunkte je Jahrgang — keine Namen, keine Kürzel (datenschutzkonform)">&#x1F4CA; Aggregiert</button>
-    <button class="btn-sc" id="btn-json-save" onclick="exportJSON()" title="Volldaten als JSON-Backup für Sicherung oder Migration">&#x1F4BE; JSON sichern</button>
-    <button class="btn-sc" onclick="importJSONTrigger()" title="JSON-Backup wieder einlesen">&#x1F4C2; JSON laden</button>
-    <button class="btn-yr" onclick="openYearModal()" title="Alle Jahrgänge um 1 erhöhen, Jg. 10 verabschieden">&#8635; Schuljahreswechsel</button>
+    <button class="btn-sc" onclick="exportAggregiert()" title="Nur Zahlen und Förderschwerpunkte je Jahrgang — keine Namen, keine Kürzel (datenschutzkonform)">Aggregiert</button>
+    <button class="btn-sc" id="btn-json-save" onclick="exportJSON()" title="Volldaten als JSON-Backup für Sicherung oder Migration">JSON sichern</button>
+    <button class="btn-sc" onclick="importJSONTrigger()" title="JSON-Backup wieder einlesen">JSON laden</button>
+    <button class="btn-yr" onclick="openYearModal()" title="Alle Jahrgänge um 1 erhöhen, Jg. 10 verabschieden">Schuljahreswechsel</button>
     <button class="btn-pr" id="btn-neu" onclick="openForm(-1)">+ Neuer Eintrag</button>
   </div>
 </div>
@@ -877,10 +961,11 @@ button.fsp-tog{line-height:1.4}
 <div class="stats" id="stats"></div>
 
 <div class="flt">
-  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+  <div style="display:flex;align-items:center;flex-wrap:wrap;gap:var(--a0);">
     <span class="jg-lbl">Jahrgang filtern:</span>
-    <div id="jg" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+    <div id="jg" style="display:flex;gap:var(--a0);flex-wrap:wrap;"></div>
   </div>
+  <button type="button" class="jg-btn" id="btn-frist" aria-pressed="false" onclick="S.frist=!S.frist;renderTable();renderFristBtn();">Nach Frist sortieren</button>
   <input class="srch" type="search" aria-label="Name oder Klasse suchen" placeholder="Name oder Klasse suchen …" oninput="S.q=this.value;renderTable();renderSecTitle();">
 </div>
 </section>
@@ -896,6 +981,8 @@ button.fsp-tog{line-height:1.4}
     <button class="btn-pr" onclick="saveRecord()" title="Strg + Enter">Speichern</button>
   </div>
 </div>
+
+<p class="druckkopf" id="druckkopf"></p>
 
 <div class="tw">
   <table><thead id="th"></thead><tbody id="tb"></tbody></table>
@@ -932,7 +1019,7 @@ button.fsp-tog{line-height:1.4}
 
 <footer class="kg-foot" id="fuss">
   <p>Konzept &amp; Design: P. Weins &middot; realisiert mit Claude (Anthropic) &middot; &copy;w1pet</p>
-  <p>Le.pApP &middot; AO-SF Sch&uuml;lerverwaltung 19.1.1 Werkstatt &middot; &copy; 2026 P. Weins (w1pet) · MIT-Lizenz</p>
+  <p>Le.pApP &middot; AO-SF Sch&uuml;lerverwaltung 19.2 &middot; &copy; 2026 P. Weins (w1pet) · MIT-Lizenz</p>
   <p>Nutzen, verändern und weitergeben ist erlaubt, wenn der Urheber- und Lizenzhinweis erhalten bleibt. Der Name „Le.pApP“ ist davon nicht erfasst. <a href="https://github.com/PeterWeins/aosf-schuelerverwaltung/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenztext</a> · Schrift Jost: SIL Open Font License 1.1</p>
   <p>Die Eintr&auml;ge bleiben im Speicher dieses Browsers, solange keine SharePoint-Synchronisation eingerichtet ist. Ans GU-Team-Tool gehen nur Summen je Jahrgang, keine Namen und keine K&uuml;rzel.</p>
   <details>
@@ -949,7 +1036,8 @@ button.fsp-tog{line-height:1.4}
     <ul>
       <li>Gestaltung &bdquo;Kreide und Mattglas&ldquo; wie Startseite 1.5 und GU-Team-Tool 8.0: ruhender Kreidegrund, Mattglas nur f&uuml;r die Navigation, Inhalte auf deckenden Fl&auml;chen. Die Seite bleibt auch im Dunkelmodus hell.</li>
       <li>Ma&szlig; nach Pattern 44: Kopf 61,8 : 38,2, Schrift und Abst&auml;nde im Faktor 1,618. Tabelle, Filter und Formular folgen nur Schrift und Abst&auml;nden, weil dort Dichte vorgeht.</li>
-      <li>Familie nach Pattern 45 (19.1): Schriftgr&ouml;&szlig;en nur aus der Leiter, kleinste Stufe 13 px; Kennfarbe Siena, Fokus in Krapp. Abst&auml;nde in Tabelle und Formular folgen noch nicht der Leiter.</li>
+      <li>Familie nach Pattern 45 (19.2): Schrift und Abst&auml;nde nur aus den Leitern, auch in Tabelle und Formular; zwei Inhaltsstufen und die kleinste f&uuml;r Stand und Legende; Kennfarbe Siena, Fokus in Tinte. Die Leiste f&uuml;hrt mit gro&szlig;er Schrift.</li>
+      <li>Ein Licht (19.2, Beschluss vom 26.12.2026): Das Licht steht oben links. Schatten tr&auml;gt nur, was sich bedienen l&auml;sst: Erhaben hei&szlig;t bedienbar, eingedr&uuml;ckt hei&szlig;t gew&auml;hlt, dazu immer Kontur und Kennfarbe. Das kleine Zeichen oben links tr&auml;gt keinen, weil der Versatz dort in die Schrift fiele. Den Ansto&szlig; gab die Komponentenbibliothek &bdquo;neu&ldquo; von Beyond The Innovation; &uuml;bernommen ist nur die Idee.</li>
       <li>Farben nach &bdquo;Leise Felder&ldquo;. Status steht immer auch als Wort da.</li>
       <li>Schrift: Jost (SIL Open Font License 1.1), eingebettet.</li>
     </ul>
@@ -961,7 +1049,7 @@ button.fsp-tog{line-height:1.4}
 </div><!-- .app -->
 
 <!-- Toast -->
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ── 19.1: Rückfragen auf der Seite ───────────────────────────────
@@ -989,6 +1077,24 @@ function uiDialog(msg,mode,okTxt){
     setTimeout(function(){(no||ok).focus();},0);
   });
 }
+/* 19.2: Fenster für Tastatur und Vorlesen: Fokus hinein, Tab bleibt drin */
+function oberstesFenster(){return [].slice.call(document.querySelectorAll('.modal-overlay,.wiz-overlay.open')).pop();}
+function fensterFelder(o){return [].slice.call(o.querySelectorAll('button,input,select,textarea,a[href]')).filter(function(x){return !x.disabled&&x.offsetParent!==null;});}
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Tab'||document.querySelector('.ui-dlg-bg'))return;
+  var o=oberstesFenster();if(!o)return;
+  var f=fensterFelder(o);if(!f.length)return;
+  var i=f.indexOf(document.activeElement);
+  if(e.shiftKey?i<=0:(i===f.length-1||i<0)){e.preventDefault();f[e.shiftKey?f.length-1:0].focus();}
+});
+document.addEventListener('DOMContentLoaded',function(){
+  new MutationObserver(function(){
+    var o=oberstesFenster();if(!o||o.contains(document.activeElement)||document.querySelector('.ui-dlg-bg'))return;
+    o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    var h=o.querySelector('h2,.wiz-hd-title');if(h)o.setAttribute('aria-label',h.textContent);
+    var f=fensterFelder(o);if(f.length)f[0].focus();
+  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+});
 function uiAlert(m){return uiDialog(m,'alert');}
 function uiConfirm(m,okTxt){return uiDialog(m,'confirm',okTxt);}
 /* Eine Stelle für alle Downloads: Datum in Ortszeit, Adresse erst nach
@@ -1090,7 +1196,7 @@ var ERGEBNIS=["ausstehend","festgestellt","nicht festgestellt","aufgehoben"];
 var AUFHEBUNG=["keine","probeweise","aufgehoben"];
 var NEXT={v:"vf",vf:"b"};
 
-var S={tab:"v",jg:0,q:"",editId:null,data:{v:[],vf:[],b:[],meta:{zust:{},sjw:{}}}};
+var S={tab:"v",jg:0,q:"",frist:false,editId:null,data:{v:[],vf:[],b:[],meta:{zust:{},sjw:{}}}};
 /* Zeitstempel je Datensatz. Erst damit lässt sich zwischen zwei Personen
    im selben Jahrgang entscheiden, welche Fassung die jüngere ist. Alte
    Datensätze ohne Stempel gelten als die ältesten. */
@@ -1155,8 +1261,15 @@ function filtered(k){
   var r=alpha(S.data[k]);
   if(S.jg)r=r.filter(function(x){return x.jg===S.jg;});
   if(S.q){var q=S.q.toLowerCase();r=r.filter(function(x){return(x.name||"").toLowerCase().indexOf(q)>=0||(x.klasse||"").toLowerCase().indexOf(q)>=0;});}
+  if(k==="vf"&&S.frist)r.sort(function(a,b){var x=fristInfo(a)?a.verlBis:"9",y=fristInfo(b)?b.verlBis:"9";return x<y?-1:x>y?1:0;});
   return r;
 }
+function renderFristBtn(){
+  var b=document.getElementById("btn-frist");if(!b)return;
+  b.style.display=S.tab==="vf"?"":"none";b.className="jg-btn"+(S.frist?" on":"");b.setAttribute("aria-pressed",S.frist);
+}
+function filterLeeren(){S.jg=0;S.q="";var s=document.querySelector(".srch");if(s)s.value="";render();}
+function zeigeFristen(){S.frist=true;setTab("vf");}
 function hl(s){
   /* 19.1: erst teilen, dann sichern — sonst trifft die Suche mitten in &amp; */
   if(!S.q||!s)return esc(s)||"\u2013";
@@ -1240,9 +1353,9 @@ function tsLoad(){
   TS=TS.filter(function(t){return t&&t.id&&(t.ts||0)>cut;});
 }
 function tsSave(){try{Store.setItem(TS_KEY,JSON.stringify(TS));}catch(e){}}
-function tsAdd(id,jg){
+function tsAdd(id,jg,ts){
   if(!id)return;
-  if(!TS.some(function(t){return t.id===id;}))TS.push({id:id,ts:Date.now(),jg:jg});
+  if(!TS.some(function(t){return t.id===id;}))TS.push({id:id,ts:ts||Date.now(),jg:jg});
   tsSave();
 }
 function tsHas(id){return TS.some(function(t){return t.id===id;});}
@@ -1274,6 +1387,7 @@ function fristInfo(r){
   var t=new Date();t.setHours(0,0,0,0);
   var days=Math.round((d.getTime()-t.getTime())/86400000);
   if(days<0)return{cls:"krit",dot:"#7A2E26",txt:"überfällig seit "+(-days)+" T"};
+  if(days===0)return{cls:"krit",dot:"#7A2E26",txt:"heute fällig"};
   if(days<=21)return{cls:"warn",dot:"#B8893A",txt:"noch "+days+" T"};
   return{cls:"",dot:"#857E72",txt:"noch "+days+" T"};
 }
@@ -1283,11 +1397,11 @@ function fristCell(r){
   return '<div class="frist '+f.cls+'"><span class="frist-dot" style="background:'+f.dot+'"></span>'+f.txt+'</div>';
 }
 function fristCounts(){
-  var kr=0,wa=0;
+  var kr=0,wa=0;   /* „heute“ zählt noch nicht als überfällig */
   (S.data.vf||[]).forEach(function(r){
     var f=fristInfo(r);
     if(!f)return;
-    if(f.cls==="krit")kr++;else if(f.cls==="warn")wa++;
+    if(f.txt==="heute fällig")wa++;else if(f.cls==="krit")kr++;else if(f.cls==="warn")wa++;
   });
   return{krit:kr,warn:wa};
 }
@@ -1301,14 +1415,14 @@ function acts(k,r){
     var namen=zustNamen(r.jg);
     var kurz=namen.length?(namen.length===1?namen[0]:namen[0]+' +'+(namen.length-1)):'';
     return'<td class="ac"><span class="ro-lock" title="'
-      +(namen.length?esc(zustText(r.jg))+' \\u2013 Jg. '+r.jg:'Nur-Lese-Zugang')
-      +'">'+(istLeser()?'nur lesen':(kurz?esc(kurz):'Jg.\\u00a0'+r.jg))+'</span></td>';
+      +(namen.length?esc(zustText(r.jg))+' – Jg. '+r.jg:'Nur-Lese-Zugang')
+      +'">'+(istLeser()?'nur lesen':(kurz?esc(kurz):'Jg.\u00a0'+r.jg))+'</span></td>';
   }
   var mv=NEXT[k]?'<button class="tb-mv" onclick=\'moveRec("'+k+'","'+id+'")\'>weiter</button>':"";
   return'<td class="ac">'+mv+'<button class="tb-ed" onclick=\'editR("'+k+'","'+id+'")\'>Bearbeiten</button><button class="tb-dl" onclick=\'delR("'+k+'","'+id+'")\'>L\u00f6schen</button></td>';
 }
 
-function render(){renderNav();renderKopf();renderOv();renderSecTitle();renderStats();renderJg();renderTable();renderSessionWarning();renderRolePill();renderNeuBtn();renderSjHinweis();}
+function render(){renderNav();renderKopf();renderOv();renderSecTitle();renderStats();renderJg();renderFristBtn();renderTable();renderSessionWarning();renderRolePill();renderNeuBtn();renderSjHinweis();}
 
 /* Wer nichts pflegen darf, braucht auch keinen Anlegen-Knopf. */
 function renderNeuBtn(){
@@ -1357,6 +1471,7 @@ function renderSessionWarning(){
    unterdrückt der Browser den Dialog — dann trägt die Leiste oben
    die Warnung allein. Schaden kann der Versuch keinen. */
 window.addEventListener('beforeunload',function(e){
+  if(formGeaendert()){e.preventDefault();e.returnValue='';return '';}   /* 19.2: offene Eingaben */
   if(Store.persistent)return;
   if(typeof SP!=='undefined'&&SP.status==='cloud')return;
   if(anzahlEintraege()===0||SES.gesichert)return;
@@ -1376,7 +1491,7 @@ function renderOv(){
       +'<span class="kg-big">'+S.data[r.k].length+'</span><div class="kg-lbl">'+r.lbl+'</div></button>';
   }).join("")
   +(fc.krit
-    ?'<button class="kg-tile" onclick="setTab(\'vf\')" title="Laufende Verfahren mit überschrittener Frist"><span class="kg-big">'+fc.krit+'</span><div class="kg-lbl">Frist'+(fc.krit===1?'':'en')+' überfällig'+(fc.warn?', '+fc.warn+' in ≤ 21 Tagen':'')+'</div></button>'
+    ?'<button class="kg-tile" onclick="zeigeFristen()" title="Laufende Verfahren nach Frist zeigen"><span class="kg-big">'+fc.krit+'</span><div class="kg-lbl">Frist'+(fc.krit===1?'':'en')+' überfällig'+(fc.warn?', '+fc.warn+' in ≤ 21 Tagen':'')+'</div></button>'
     :'<div class="kg-tile still"><span class="kg-big">'+fc.warn+'</span><div class="kg-lbl">'+(fc.warn?'Frist'+(fc.warn===1?'':'en')+' in ≤ 21 Tagen, keine überfällig':'Fristen überfällig oder in ≤ 21 Tagen')+'</div></div>');
 }
 function renderNav(){
@@ -1409,6 +1524,8 @@ function renderSecTitle(){
     ? '<span class="sec-count">'+shown+' von '+total+' angezeigt — Filter aktiv</span>'
     : '';
   document.getElementById("sec-title").innerHTML=esc(sec.long)+note;
+  /* 19.2: Ein Ausdruck ohne Überschrift und Datum lässt sich später nicht zuordnen */
+  document.getElementById("druckkopf").textContent="AO-SF · "+sec.long.replace(/\u00a0/g," ").replace(/ +/g," ")+" · Schuljahr "+sjLabel(currentSJ())+" · Stand "+fmtD(heuteIso())+(S.jg?" · nur Jg. "+S.jg:"")+(S.q?" · Suche „"+S.q+"“":"")+" · "+shown+(shown===1?" Eintrag":" Einträge")+" · vertraulich";
 }
 
 function renderStats(){
@@ -1427,8 +1544,8 @@ function renderStats(){
   }).join("");
   var fc=fristCounts();
   var fristHtml="";
-  if(fc.krit)fristHtml+='<div class="stats-frist krit" title="Laufende Verfahren mit überschrittener Frist" onclick="setTab(\'vf\')" style="cursor:pointer">'+fc.krit+' Frist'+(fc.krit===1?"":"en")+' überfällig</div>';
-  if(fc.warn)fristHtml+='<div class="stats-frist" title="Laufende Verfahren mit Frist in den nächsten 21 Tagen" onclick="setTab(\'vf\')" style="cursor:pointer">'+fc.warn+' Frist'+(fc.warn===1?"":"en")+' in ≤ 21 Tagen</div>';
+  if(fc.krit)fristHtml+='<button type="button" class="stats-frist krit" title="Laufende Verfahren nach Frist zeigen" onclick="zeigeFristen()">'+fc.krit+' Frist'+(fc.krit===1?"":"en")+' überfällig</button>';
+  if(fc.warn)fristHtml+='<button type="button" class="stats-frist" title="Laufende Verfahren nach Frist zeigen" onclick="zeigeFristen()">'+fc.warn+' Frist'+(fc.warn===1?"":"en")+' in ≤ 21 Tagen</button>';
   document.getElementById("stats").innerHTML=
     '<div class="stats-total">Gesamt <span style="font-size:var(--s1);color:var(--teal);letter-spacing:-.02em">'+total+'</span></div>'
     +'<div class="stats-jg-grid">'+jgHtml+'</div>'
@@ -1437,7 +1554,7 @@ function renderStats(){
 
 function renderJg(){
   document.getElementById("jg").innerHTML=[0].concat(JGS).map(function(j){
-    return'<button class="jg-btn '+(S.jg===j?"on":"")+'" onclick="setJg('+j+')">'+(j===0?"Alle":j)+'</button>';
+    return'<button class="jg-btn '+(S.jg===j?"on":"")+'" aria-pressed="'+(S.jg===j)+'" onclick="setJg('+j+')">'+(j===0?"Alle":j)+'</button>';
   }).join("");
 }
 
@@ -1476,7 +1593,9 @@ function renderTable(){
     }).join(""):empty(6);
   }
 }
-function empty(c){return'<tr><td colspan="'+c+'" class="empty">Noch keine Eintr\u00e4ge in diesem Abschnitt.<br>Klicke auf \u201e+ Neuer Eintrag\u201c.</td></tr>';}
+function empty(c){
+  if(S.data[S.tab].length)return'<tr><td colspan="'+c+'" class="empty">Kein Eintrag passt zu Jahrgang und Suche.<br><button type="button" class="btn-sc" onclick="filterLeeren()">Filter aufheben</button></td></tr>';
+  return'<tr><td colspan="'+c+'" class="empty">Noch keine Eintr\u00e4ge in diesem Abschnitt.<br>Klicke auf \u201e+ Neuer Eintrag\u201c.</td></tr>';}
 
 async function setTab(t){if(!await formVerlassen())return;S.tab=t;render();}
 function setJg(j){S.jg=j;render();}
@@ -1514,10 +1633,10 @@ async function moveRec(from,id,ziel){
 }
 
 function fspRow(sel){
-  return'<div id="fsp-row" role="group" aria-label="Förderschwerpunkte" style="display:flex;flex-wrap:wrap;gap:6px;">'+
+  return'<div id="fsp-row" role="group" aria-label="Förderschwerpunkte" style="display:flex;flex-wrap:wrap;gap:var(--a0);">'+
     FSP.map(function(f){
       var on=sel.indexOf(f)>=0;
-      return'<button type="button" class="fsp-tog" data-f="'+f+'" aria-pressed="'+on+'" onclick="toggleF(\''+f+'\')" style="'+(on?"background:"+FC[f].b+";color:"+FC[f].t+";border-color:"+FC[f].t+";":"")+'">'+(on?'✓ ':'')+f+'</button>';
+      return'<button type="button" class="fsp-tog" data-f="'+f+'" aria-pressed="'+on+'" onclick="toggleF(\''+f+'\')">'+(on?'✓ ':'')+f+'</button>';
     }).join("")+
   '</div>';
 }
@@ -1526,6 +1645,11 @@ function toggleF(f){
   var el=document.getElementById("fsp-row");
   if(el){var d=document.createElement("div");d.innerHTML=fspRow(F.fsps);el.replaceWith(d.firstChild);var b=document.querySelector('#fsp-row [data-f="'+f+'"]');if(b)b.focus();}
 }
+/* 19.2: „6b“ gehört zu Jg. 6. Der Jahrgang bleibt danach von Hand änderbar. */
+function klasseEingabe(v){
+  F.klasse=v;var m=/^\s*(10|[5-9])(?=\D|$)/.exec(v);
+  if(m&&+m[1]!==F.jg){F.jg=+m[1];var s=document.querySelector('#fp-body [data-jg]');if(s)s.value=F.jg;}
+}
 var _fdN=0;
 function fd(lbl,ctrl){
   if(!/^<(input|select|textarea)/.test(ctrl))return'<div class="fld"><label>'+lbl+'</label>'+ctrl+'</div>';
@@ -1533,7 +1657,7 @@ function fd(lbl,ctrl){
   return'<div class="fld"><label for="'+id+'">'+lbl+'</label>'+ctrl.replace(/^<(\w+)/,'<$1 id="'+id+'"')+'</div>';
 }
 function jgSel(){
-  return'<select onchange="F.jg=+this.value">'+JGS.map(function(j){
+  return'<select data-jg onchange="F.jg=+this.value">'+JGS.map(function(j){
     return'<option value="'+j+'"'+(F.jg==j?" selected":"")+'>'+j+'</option>';
   }).join("")+'</select>';
 }
@@ -1541,7 +1665,7 @@ function renderFB(){
   var k=S.tab;
   var h='<div class="g3">'
     +fd("Name / K\u00fcrzel",'<input type="text" value="'+esc(F.name)+'" oninput="F.name=this.value" placeholder="z. B. M. S.">')
-    +fd("Klasse",'<input type="text" value="'+esc(F.klasse)+'" oninput="F.klasse=this.value" placeholder="5a">')
+    +fd("Klasse",'<input type="text" value="'+esc(F.klasse)+'" oninput="klasseEingabe(this.value)" placeholder="5a">')
     +fd("Jahrgang",jgSel())
     +'</div>'
     +fd("F\u00f6rderschwerpunkte",fspRow(F.fsps||[]));
@@ -1607,9 +1731,15 @@ async function openForm(id){
 }
 async function editR(k,id){if(!await formVerlassen())return;if(k!==S.tab){S.tab=k;render();}openForm(id);}
 function closeForm(){document.getElementById("fp").style.display="none";S.editId=null;F={};}
-function saveRecord(){
+async function saveRecord(){
   if(!F.name||!F.name.trim()){uiAlert("Bitte einen Namen oder ein Kürzel eingeben.");return;}
   if(schreibsperre(F.jg))return;
+  if(S.editId===-1){
+    /* 19.2: Dasselbe Kind steht sonst leicht in zwei Abschnitten */
+    var nm=F.name.trim().toLowerCase(),da=null;
+    SECS.forEach(function(s){S.data[s.k].forEach(function(r){if((r.name||"").trim().toLowerCase()===nm&&r.jg===Number(F.jg))da=da||{s:s,r:r};});});
+    if(da&&!await uiConfirm('„'+da.r.name+'“ steht in Jg. '+da.r.jg+' schon unter „'+da.s.short+'“'+(da.r.klasse?' (Klasse '+da.r.klasse+')':'')+'.\n\nIst das ein anderes Kind? Sonst bitte abbrechen und dort „weiter“ oder „Bearbeiten“ nehmen.','Trotzdem anlegen'))return;
+  }
   var k=S.tab,neu=S.editId===-1,rec=Object.assign({},F,{id:neu?uid():S.editId});
   frischLesen();
   if(!neu&&!S.data[k].some(function(r){return r.id===rec.id;})){
@@ -1835,8 +1965,10 @@ function renderRolePill(){
    Zuständigkeit einträgt, schreibt sich damit zugleich in die
    gemeinsame Tafel — so ist ein Personalwechsel mit einem Vorgang
    erledigt statt mit zweien. ─────────────────────────── */
+var ZUST_ALT='{}';
 var RF={rolle:null,fkt:"",name:"",jgs:[],guId:"",manuell:false};
 function openRoleModal(){
+  ZUST_ALT=JSON.stringify(meta().zust);
   guLesen();
   RF={rolle:ROLE.rolle,fkt:ROLE.fkt,name:ROLE.name,jgs:ROLE.jgs.slice(),
       guId:ROLE.guId,manuell:ROLE.manuell||!GU.live};
@@ -1904,7 +2036,7 @@ function renderRoleModal(){
     +'<h2>Rolle &amp; Zust\u00e4ndigkeit</h2>';
 
   if(GU.live){
-    h+='<p style="font-size:var(--s0);color:var(--ink-2);margin-bottom:12px;">'
+    h+='<p style="font-size:var(--s0);color:var(--ink-2);margin-bottom:var(--a1);">'
       +'Team und Jahrgangszuordnungen kommen aus dem <strong>GU-Team-Tool</strong> '
       +'('+GU.members.length+' Personen'
       +(GU.quelle==='datei'
@@ -1921,8 +2053,8 @@ function renderRoleModal(){
   }
 
   if(ausGU){
-    h+='<label style="display:block;font-size:var(--s0);margin-bottom:4px;color:var(--ink-2)">Wer bist du?</label>'
-      +'<div class="jg-chk" style="margin-bottom:6px">'
+    h+='<label style="display:block;font-size:var(--s0);margin-bottom:var(--a0);color:var(--ink-2)">Wer bist du?</label>'
+      +'<div class="jg-chk" style="margin-bottom:var(--a0)">'
       +GU.members.map(function(m){
         var jg=guJgsVon(m.id);
         var zusatz=m.f?(jg.length?jgListe(jg):'kein Jahrgang'):'nur lesen';
@@ -1931,20 +2063,20 @@ function renderRoleModal(){
           +esc(m.role)+' \u00b7 '+zusatz+'</span></button>';
       }).join('')
       +'</div>'
-      +'<p style="font-size:var(--s0);color:var(--ink-3);margin:2px 0 14px">'
+      +'<p style="font-size:var(--s0);color:var(--ink-3);margin:0 0 var(--a2)">'
       +'Funktion und Jahrg\u00e4nge stehen im Team-Tool. '
       +'<a href="#" onclick="roleManuell(true);return false" style="color:var(--krapp)">Abweichend von Hand festlegen</a></p>';
   } else {
-    h+='<label style="display:block;font-size:var(--s0);margin-bottom:4px;color:var(--ink-2)">Name oder K\u00fcrzel</label>'
+    h+='<label style="display:block;font-size:var(--s0);margin-bottom:var(--a0);color:var(--ink-2)">Name oder K\u00fcrzel</label>'
       +'<input id="ro-name" value="'+esc(RF.name)+'" oninput="roleSetName(this.value)" '
-      +'placeholder="z.\u2009B. P. Weins" style="width:100%;border:1px solid var(--line);border-radius:var(--r);padding:7px 9px;font:inherit;font-size:var(--s0);margin-bottom:14px;background:var(--paper);color:var(--ink)">'
-      +'<div class="jg-chk" style="margin-bottom:12px">'
+      +'placeholder="z.\u2009B. P. Weins" style="width:100%;border:1px solid var(--line);border-radius:var(--r);padding:var(--a0) var(--a1);font:inherit;font-size:var(--s0);margin-bottom:var(--a2);background:var(--paper);color:var(--ink)">'
+      +'<div class="jg-chk" style="margin-bottom:var(--a1)">'
       +'<button type="button" class="'+(pflegeAktiv&&RF.fkt==="sopaed"?'on':'')+'" aria-pressed="'+!!(pflegeAktiv&&RF.fkt==="sopaed")+'" onclick="roleSetRolle(\'pflege\',\'sopaed\')">Sonderp\u00e4dagog*in</button>'
       +'<button type="button" class="'+(pflegeAktiv&&RF.fkt==="mpt"?'on':'')+'" aria-pressed="'+!!(pflegeAktiv&&RF.fkt==="mpt")+'" onclick="roleSetRolle(\'pflege\',\'mpt\')">MPT</button>'
       +'<button type="button" class="'+(RF.rolle==="lesen"?'on':'')+'" aria-pressed="'+!!(RF.rolle==="lesen")+'" onclick="roleSetRolle(\'lesen\')">Schulleitung / KOBSI \u2013 alle Jahrg\u00e4nge lesen</button>'
       +'</div>';
     if(pflegeAktiv){
-      h+='<label style="display:block;font-size:var(--s0);margin-bottom:2px;color:var(--ink-2)">Meine Jahrg\u00e4nge</label>'
+      h+='<label style="display:block;font-size:var(--s0);margin-bottom:0;color:var(--ink-2)">Meine Jahrg\u00e4nge</label>'
         +'<div class="jg-chk">'
         +JGS.map(function(j){
           return'<button type="button" class="'+(RF.jgs.indexOf(j)>=0?'on':'')+'" aria-pressed="'+(RF.jgs.indexOf(j)>=0)+'" onclick="roleToggleJg('+j+')">Jg.\u00a0'+j+'</button>';
@@ -1952,10 +2084,10 @@ function renderRoleModal(){
         +'</div>';
     }
     if(GU.live){
-      h+='<p style="font-size:var(--s0);color:var(--ink-3);margin:6px 0 14px">'
+      h+='<p style="font-size:var(--s0);color:var(--ink-3);margin:var(--a0) 0 var(--a2)">'
         +'<a href="#" onclick="roleManuell(false);return false" style="color:var(--krapp)">Zur\u00fcck zur Auswahl aus dem Team-Tool</a></p>';
     } else {
-      h+='<p style="font-size:var(--s0);color:var(--ink-3);margin:6px 0 14px">'
+      h+='<p style="font-size:var(--s0);color:var(--ink-3);margin:var(--a0) 0 var(--a2)">'
         +'Mehrere Personen je Jahrgang sind vorgesehen \u2013 SOP\u00c4D und MPT pflegen denselben Jahrgang gemeinsam.</p>';
     }
   }
@@ -1964,8 +2096,8 @@ function renderRoleModal(){
      ihre Jahrgänge nennt, ist sie doppelt. Im Handbetrieb bleibt sie,
      denn dort ist sie die Quelle und nicht die Abschrift. */
   if(!ausGU){
-    h+='<h3 style="font-family:var(--ff-display);font-size:var(--s0);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:400;margin:16px 0 2px">Zust\u00e4ndigkeiten im Schuljahr '+sjLabel(currentSJ())+'</h3>'
-      +'<p style="font-size:var(--s0);color:var(--ink-3);margin-bottom:6px">Je Jahrgang ein Platz f\u00fcr SOP\u00c4D und einer f\u00fcr MPT; weitere Namen durch Komma trennen. '
+    h+='<h3 style="font-family:var(--ff-display);font-size:var(--s0);color:var(--ink-2);font-weight:500;margin:var(--a2) 0 var(--a0)">Zust\u00e4ndigkeiten im Schuljahr '+sjLabel(currentSJ())+'</h3>'
+      +'<p style="font-size:var(--s0);color:var(--ink-3);margin-bottom:var(--a0)">Je Jahrgang ein Platz f\u00fcr SOP\u00c4D und einer f\u00fcr MPT; weitere Namen durch Komma trennen. '
       +'Teil des gemeinsamen Datenbestands.</p>'
       +'<table class="zu-grid"><tr><th>Jahrgang</th><th>SOP\u00c4D</th><th>MPT</th></tr>'
       +JGS.map(function(j){
@@ -1978,7 +2110,7 @@ function renderRoleModal(){
       }).join('')
       +'</table>';
   } else {
-    h+='<p style="font-size:var(--s0);color:var(--ink-3);margin:14px 0 2px">'
+    h+='<p style="font-size:var(--s0);color:var(--ink-3);margin:var(--a2) 0 0">'
       +'Wer welchen Jahrgang pflegt, steht oben bei jeder Person. '
       +'Eine Abschrift reist mit dem Export mit, f\u00fcr Ger\u00e4te ohne Teamliste.</p>';
   }
@@ -1987,11 +2119,14 @@ function renderRoleModal(){
     +'<button class="btn-pr" onclick="saveRole()">\u00dcbernehmen</button>'
     +'</div></div></div>';
   var el=document.getElementById("ro-modal");
+  var alt=el.contains(document.activeElement)?fensterFelder(el).indexOf(document.activeElement):-1;   /* 19.2: Fokus bleibt nach jedem Klick, wo er war */
   el.innerHTML=h;el.style.display="block";
+  if(alt>=0){var f=fensterFelder(el);if(f[alt])f[alt].focus();}
 }
 function closeRoleModal(){
   var el=document.getElementById("ro-modal");
   el.style.display="none";el.innerHTML="";
+  meta().zust=JSON.parse(ZUST_ALT);  /* 19.2: auch wenn noch nichts gespeichert war */
   load();  /* verworfene Änderungen an der Tafel zurücknehmen */
 }
 async function saveRole(){
@@ -2077,9 +2212,9 @@ async function openYearModal(){
     }).join("")+"</ul>";
   }
   var html="<div class=\"modal-overlay\"><div class=\"modal\">"
-    +"<h2>&#8635; Wechsel zu Schuljahr "+nextLabel+"</h2>"
+    +"<h2>Wechsel zu Schuljahr "+nextLabel+"</h2>"
     +"<p>Folgende Aktionen werden ausgef&uuml;hrt:</p>"
-    +"<ul><li>Alle Jahrgangsstufen werden um 1 erh&ouml;ht (5&rarr;6, 6&rarr;7 &hellip;)</li>"
+    +"<ul><li>Alle Jahrgangsstufen werden um 1 erh&ouml;ht (5&rarr;6, 6&rarr;7 &hellip;), die Klassen r&uuml;cken mit (5a&rarr;6a)</li>"
     +"<li>Ehemaliger Jg.&nbsp;10 (dann Jg.&nbsp;11) wird entfernt</li></ul>"
     +(removable.length
       ?"<div class=\"warn\"><strong>"+removable.length+" Sch&uuml;ler*in"+(removable.length!==1?"nen":"")+"</strong> aus Jg.&nbsp;10 werden gel&ouml;scht:"+listHtml+"</div>"
@@ -2147,6 +2282,8 @@ function exportJg10CSV(){
   var hdr=["Name","Klasse","Jg","FSP","Bereich","SOPAED","Bemerkung"];
   ladeHerunter(csvDatei([hdr].concat(rows)),"text/csv;charset=utf-8","AO-SF_Jg10_"+heuteIso()+".csv");
 }
+/* 19.2: „5a“ wird „6a“. Nur wenn die Klasse mit dem bisherigen Jahrgang beginnt. */
+function klasseHoch(k,jg){return String(k||"").replace(/^(\s*)(\d{1,2})(?=\D|$)/,function(a,l,n){return +n===jg?l+(jg+1):a;});}
 function execYearChange(nextSJ){
   /* Die Kolleg*innen wandern mit ihrer Kohorte. Also rücken auch die
      Zuständigkeiten hoch — sonst pflegt nach den Sommerferien jede:r
@@ -2178,7 +2315,7 @@ function execYearChange(nextSJ){
     S.data[k].forEach(function(r){if(r.jg>=10)tsAdd(r.id,r.jg);});
     S.data[k]=S.data[k]
       .filter(function(r){return r.jg<10;})
-      .map(function(r){return Object.assign({},r,{jg:r.jg+1,_m:Date.now()});});
+      .map(function(r){return Object.assign({},r,{jg:r.jg+1,klasse:klasseHoch(r.klasse,r.jg),_m:Date.now()});});
   });
   closeForm();
   Store.setItem(SJ_KEY,String(nextSJ));
@@ -2406,8 +2543,8 @@ function showImportModal(d,filename,obj){
 
   var html='<div class="modal-overlay" id="imp-modal" onclick="if(event.target===this)closeImportModal()">'
     +'<div class="modal" style="max-width:540px">'
-    +'<h2>&#x1F4C2; JSON-Import</h2>'
-    +'<p style="font-size:var(--s0);color:var(--ink-2);word-break:break-all;margin-bottom:10px;">'+esc(filename)+'</p>'
+    +'<h2>JSON-Import</h2>'
+    +'<p style="font-size:var(--s0);color:var(--ink-2);word-break:break-all;margin-bottom:var(--a1);">'+esc(filename)+'</p>'
     +'<ul>'
     +'<li><strong>'+total+' Datensätze</strong> insgesamt</li>'
     +'<li>'+counts.v+' Verdacht &middot; '+counts.vf+' laufend &middot; '+counts.b+' Bestand</li>'
@@ -2433,7 +2570,8 @@ function showImportModal(d,filename,obj){
   ['v','vf','b'].forEach(function(k){d[k].forEach(function(r){if(djgs.indexOf(r.jg)>=0)ausDatei++;});});
   /* Unterschiedliche Schuljahre: Die Jahrgänge sind gegeneinander verschoben.
      Ein Abgleich mischte dann falsche Jahrgänge. */
-  var sjDatei=parseInt(obj.schuljahr,10)||0, sjFremd=sjDatei>0&&sjDatei!==currentSJ()&&localTotal>0;
+  var sjDatei=parseInt(obj.schuljahr,10)||0, sjFremd=sjDatei>0&&sjDatei!==currentSJ();
+  d.__sj=sjDatei;d.__am=Math.min(Date.now(),Date.parse(obj.exportedAt)||Date.now());
 
   /* Zwei Wege, und die Zuständigkeitstafel entscheidet, welcher passt.
      Pflegt genau eine Person die betroffenen Jahrgänge, ist ihre Datei
@@ -2442,11 +2580,15 @@ function showImportModal(d,filename,obj){
      SOPÄD und MPT einen Jahrgang, würde genau das die Arbeit der
      zweiten Person verwerfen. Dann wird datensatzweise abgeglichen. */
   var geteilt=gesamt||djgs.some(function(j){return zustNamen(j).length>1;});
+  /* 19.2: Steht hier Jüngeres als in der Datei, verwürfe „übernehmen“ es */
+  var juenger=0;
+  if(!gesamt)['v','vf','b'].forEach(function(k){(S.data[k]||[]).forEach(function(r){if(djgs.indexOf(r.jg)>=0&&mZeit(r)>d.__am)juenger++;});});
+  var mehrere=geteilt;if(juenger)geteilt=true;
   window.__importGeteilt=geteilt;
   if(istLeser()){
     html='<div class="modal-overlay" id="imp-modal" onclick="if(event.target===this)closeImportModal()">'
-      +'<div class="modal" style="max-width:520px"><h2>&#x1F4C2; Sammelstand laden</h2>'
-      +'<p style="font-size:var(--s0);color:var(--ink-3);word-break:break-all;margin-bottom:10px;">'+esc(filename)+'</p>'
+      +'<div class="modal" style="max-width:520px"><h2>Sammelstand laden</h2>'
+      +'<p style="font-size:var(--s0);color:var(--ink-3);word-break:break-all;margin-bottom:var(--a1);">'+esc(filename)+'</p>'
       +'<ul><li><strong>'+total+' Datens\u00e4tze</strong> insgesamt</li>'
       +'<li>'+counts.v+' Verdacht &middot; '+counts.vf+' laufend &middot; '+counts.b+' Bestand</li>'
       +(obj.schuljahr?'<li>Schuljahr: '+sjLabel(obj.schuljahr)+'</li>':'')
@@ -2458,7 +2600,8 @@ function showImportModal(d,filename,obj){
   if(d.__ohneJg||d.__doppelt)html+='<div class="warn"><strong>Bitte prüfen:</strong> '
     +(d.__ohneJg?d.__ohneJg+(d.__ohneJg===1?' Eintrag hat':' Einträge haben')+' keinen gültigen Jahrgang und wird unter Jg. 5 geführt. ':'')
     +(d.__doppelt?d.__doppelt+(d.__doppelt===1?' Kind stand':' Kinder standen')+' in zwei Abschnitten; es gilt die jüngere Fassung.':'')+'</div>';
-  if(sjFremd&&!istLeser())html+='<div class="warn"><strong>Anderes Schuljahr.</strong> Die Datei gehört zu '+sjLabel(sjDatei)+', hier ist '+sjLabel(currentSJ())+' eingestellt. '
+  if(sjFremd&&!localTotal)html+='<div class="warn"><strong>Anderes Schuljahr.</strong> Die Datei gehört zu '+sjLabel(sjDatei)+', hier ist '+sjLabel(currentSJ())+' eingestellt. Beim Laden gilt das Schuljahr der Datei; danach lässt sich der Schuljahreswechsel nachholen.</div>';
+  else if(sjFremd&&!istLeser())html+='<div class="warn"><strong>Anderes Schuljahr.</strong> Die Datei gehört zu '+sjLabel(sjDatei)+', hier ist '+sjLabel(currentSJ())+' eingestellt. '
     +'Ein Abgleich würde Jahrgänge vermischen. '+(sjDatei>currentSJ()?'Führe hier zuerst den Schuljahreswechsel durch.':'Bitte die absendende Person, erst den Schuljahreswechsel durchzuführen und neu zu sichern.')+'</div>';
   if(!sjFremd&&localTotal>0&&djgs.length){
     var lokalBetroffen=0;
@@ -2472,8 +2615,8 @@ function showImportModal(d,filename,obj){
       html+='<div class="warn" style="background:var(--olive-l);border-color:var(--olive-m)">'
         +'<strong>Empfohlen: '+jgListe(djgs)+' abgleichen</strong>'
         +(absender?' &mdash; von '+esc(absender):'')+'<br><br>'
-        +(gesamt?'Die Datei ist ein Gesamtstand':jgListe(djgs)+' wird von mehreren Personen gepflegt'
-        +(mit.length?' ('+esc(mit.join(', '))+')':''))+'. Deshalb wird Datensatz f\u00fcr '
+        +(gesamt?'Die Datei ist ein Gesamtstand':mehrere?jgListe(djgs)+' wird von mehreren Personen gepflegt'
+        +(mit.length?' ('+esc(mit.join(', '))+')':''):'<strong>Vorsicht:</strong> '+juenger+(juenger===1?' Eintrag ist':' Einträge sind')+' hier jünger als die Datei und ginge'+(juenger===1?'':'n')+' beim Ersetzen verloren')+'. Deshalb wird Datensatz f\u00fcr '
         +'Datensatz abgeglichen: die j\u00fcngere Fassung gewinnt, L\u00f6schungen kommen '
         +'\u00fcber die Grabsteine mit. So bleibt die Arbeit der anderen Person erhalten.</div>';
     } else {
@@ -2490,7 +2633,7 @@ function showImportModal(d,filename,obj){
     html+='<div class="warn"><strong>Lokal vorhanden:</strong> '+localTotal+' Datensätze.<br><br>'
       +'<strong>Alles ersetzen</strong> verwirft sie vollst\u00e4ndig, auch die anderen Jahrg\u00e4nge. Das l\u00e4sst sich nicht r\u00fcckg\u00e4ngig machen; vorher den Gesamtstand sichern.</div>';
   } else {
-    html+='<p style="color:var(--olive);font-size:var(--s0);margin-bottom:10px;">&#10003; Lokal sind keine Daten vorhanden &mdash; Import kann sicher übernommen werden.</p>';
+    html+='<p style="color:var(--olive);font-size:var(--s0);margin-bottom:var(--a1);">&#10003; Lokal sind keine Daten vorhanden &mdash; Import kann sicher übernommen werden.</p>';
   }
 
   if(SP.inTeams && SP.cfg){
@@ -2509,9 +2652,9 @@ function showImportModal(d,filename,obj){
   }
   if(localTotal>0){
     if(sjFremd){
-      html+='<button class="btn-sc" onclick="doImport(\'replace\')" style="color:var(--terra-d)">Alles ersetzen &#9888;</button>';
+      html+='<button class="btn-sc" onclick="doImport(\'replace\')" style="color:var(--terra-d)">Alles ersetzen</button>';
     } else if(djgs.length){
-      html+='<button class="btn-sc" onclick="doImport(\'replace\')" style="color:var(--terra-d)">Alles ersetzen &#9888;</button>';
+      html+='<button class="btn-sc" onclick="doImport(\'replace\')" style="color:var(--terra-d)">Alles ersetzen</button>';
       if(geteilt){
         html+='<button class="btn-sc" onclick="doImport(\'jg\')">'+jgListe(djgs)+' ersetzen</button>'
           +'<button class="btn-pr" onclick="doImport(\'sync\')">'+jgListe(djgs)+' abgleichen</button>';
@@ -2521,7 +2664,7 @@ function showImportModal(d,filename,obj){
       }
     } else {
       html+='<button class="btn-sc" onclick="doImport(\'merge\')">Zusammenführen</button>'
-        +'<button class="btn-pr" onclick="doImport(\'replace\')" style="background:var(--terra);border-color:var(--terra-d);">Ersetzen &#9888;</button>';
+        +'<button class="btn-pr" onclick="doImport(\'replace\')" style="background:var(--terra);border-color:var(--terra-d);">Ersetzen</button>';
     }
   } else {
     html+='<button class="btn-pr" onclick="doImport(\'replace\')">Importieren</button>';
@@ -2540,7 +2683,7 @@ function showTeamImportModal(p,filename){
   var alt=guLesen();
   var h='<div class="modal-overlay" id="tm-modal" onclick="if(event.target===this)closeTeamImportModal()">'
     +'<div class="modal" style="max-width:520px"><h2>Teamliste laden</h2>'
-    +'<p style="font-size:var(--s0);color:var(--ink-3);word-break:break-all;margin-bottom:10px;">'+esc(filename)+'</p>'
+    +'<p style="font-size:var(--s0);color:var(--ink-3);word-break:break-all;margin-bottom:var(--a1);">'+esc(filename)+'</p>'
     +'<ul><li><strong>'+n+' Personen</strong> im Team</li>'
     +'<li>'+zug+' Jahrgangszuordnungen</li>'
     +(p.schuljahr?'<li>Schuljahr: '+esc(p.schuljahr)+'</li>':'')
@@ -2607,6 +2750,11 @@ async function doImport(mode){
       (S.data[k]||[]).forEach(function(r){if(!keep[r.id]&&SP.cfg)tsAdd(r.id,r.jg);});   /* 19.1: nur für die Cloud. Sonst reisten diese Löschmarken im nächsten Export mit und löschten bei anderen. */
     });
     S.data={v:d.v.slice(),vf:d.vf.slice(),b:d.b.slice(),meta:S.data.meta};
+    /* 19.2: Der ganze Stand kommt aus der Datei, also auch ihr Schuljahr */
+    if(d.__sj){
+      Store.setItem(SJ_KEY,String(d.__sj));
+      Object.keys(meta().sjw).forEach(function(y){if(Number(y)>d.__sj)delete meta().sjw[y];});
+    }
   } else if(mode==='sync'){
     /* Abgleich für geteilte Jahrgänge: je Datensatz gewinnt die jüngere
        Fassung, und ein Grabstein schlägt den Datensatz nur, wenn er
@@ -2641,12 +2789,14 @@ async function doImport(mode){
        Lokale Datensätze dieser Jahrgänge fallen weg (mit Grabstein,
        damit die Cloud-Synchronisation sie ebenfalls entfernt), alles
        übrige bleibt unangetastet. */
+    /* 19.2: Die Löschmarke trägt den Zeitpunkt der Datei. Mit dem heutigen Datum
+       löschte sie beim nächsten Abgleich auch, was danach geändert wurde. */
     var jgs=impJ,ausD={};
     ['v','vf','b'].forEach(function(k){d[k].forEach(function(r){if(jgs.indexOf(r.jg)>=0)ausD[r.id]=1;});});
     ['v','vf','b'].forEach(function(k){
       var behalten=[];
       (S.data[k]||[]).forEach(function(r){
-        if(jgs.indexOf(r.jg)>=0)tsAdd(r.id,r.jg);else if(!ausD[r.id])behalten.push(r);
+        if(jgs.indexOf(r.jg)>=0)tsAdd(r.id,r.jg,d.__am);else if(!ausD[r.id])behalten.push(r);
       });
       var neu=d[k].filter(function(r){return jgs.indexOf(r.jg)>=0;});
       S.data[k]=behalten.concat(neu);
@@ -3140,7 +3290,7 @@ function spToast(msg,type){
   if(!el)return;
   el.className='toast show'+(type?' '+type:'');
   el.textContent=msg;
-  setTimeout(function(){el.className='toast';},2800);
+  clearTimeout(spToast.uhr);spToast.uhr=setTimeout(function(){el.className='toast';},Math.max(2800,String(msg).length*70));
 }
 
 // ════════════════════════════════════════════════════════════════
@@ -3191,7 +3341,7 @@ function spWizardRender(){
       +'<div class="wiz-step-sub">Diese Einrichtung verbindet die AO-SF-Verwaltung mit der SharePoint-Site eures Teams. Alle berechtigten Kolleg*innen sehen denselben Datenstand.</div>'
       +'<div class="wiz-warn"><strong>Wichtig — Datenschutz:</strong> Die App speichert besondere personenbezogene Daten (Art. 9 DSGVO · § 120 SchulG NRW · AO-SF NRW) auf dem schulinternen MS-365/LOGINEO-Tenant. Die Site sollte nur für berechtigte Personen (GU-Team, Sonderpädagog*innen, Schulleitung) freigegeben sein. Keine Übertragung an externe Server.</div>'
       +'<div class="wiz-info"><strong>Was du brauchst:</strong>'
-      +'<ul style="margin:6px 0 0 18px;padding:0;line-height:1.7">'
+      +'<ul style="margin:var(--a0) 0 0 var(--a2);padding:0;line-height:1.7">'
       +'<li>Eine SharePoint-Site mit Schreibrechten</li>'
       +'<li>Beim ersten Setup: Recht zum Anlegen einer Liste auf dieser Site</li>'
       +'<li>App-Berechtigung <code>Sites.ReadWrite.All</code> (durch IT/LOGINEO-Admin)</li>'
@@ -3214,12 +3364,12 @@ function spWizardRender(){
       '<div class="wiz-step-title">SharePoint-Site auswählen</div>'
       +'<div class="wiz-step-sub">Trage die URL eurer Team-Site ein. Die App ermittelt daraus die interne Site-ID.</div>'
       +'<label class="wiz-label">Hostname</label>'
-      +'<input class="wiz-input code" id="wiz-host" value="'+WIZ.draft.hostname+'" placeholder="kupferstadt.sharepoint.com">'
+      +'<input class="wiz-input code" id="wiz-host" value="'+esc(WIZ.draft.hostname)+'" placeholder="kupferstadt.sharepoint.com">'
       +'<div class="wiz-help">Steht in der URL der Site, z. B. <code>kupferstadt.sharepoint.com</code></div>'
       +'<label class="wiz-label">Site-Pfad</label>'
-      +'<input class="wiz-input code" id="wiz-path" value="'+WIZ.draft.sitePath+'" placeholder="/sites/GU-Team">'
+      +'<input class="wiz-input code" id="wiz-path" value="'+esc(WIZ.draft.sitePath)+'" placeholder="/sites/GU-Team">'
       +'<div class="wiz-help">Der Teil nach dem Hostnamen, z. B. <code>/sites/GU-Team</code></div>'
-      +'<div class="wiz-info">💡 <strong>Tipp:</strong> Idealerweise dieselbe Site verwenden, die auch das GU-Team-Tool nutzt — dann liegen Schülerdaten und Aggregat-Dashboard zusammen.</div>'
+      +'<div class="wiz-info"><strong>Tipp:</strong> Idealerweise dieselbe Site verwenden, die auch das GU-Team-Tool nutzt — dann liegen Schülerdaten und Aggregat-Dashboard zusammen.</div>'
       +'<div id="wiz-site-result"></div>';
     foot.innerHTML='<button class="wiz-btn left" onclick="spWizardBack()">← Zurück</button>'
       +'<button class="wiz-btn" onclick="spWizardClose()">Abbrechen</button>'
@@ -3230,7 +3380,7 @@ function spWizardRender(){
       '<div class="wiz-step-title">SharePoint-Liste</div>'
       +'<div class="wiz-step-sub">Name der Liste, in der die SuS-Daten gespeichert werden. Wenn die Liste noch nicht existiert, wird sie automatisch mit dem passenden Schema angelegt.</div>'
       +'<label class="wiz-label">Listenname</label>'
-      +'<input class="wiz-input code" id="wiz-listname" value="'+WIZ.draft.listName+'">'
+      +'<input class="wiz-input code" id="wiz-listname" value="'+esc(WIZ.draft.listName)+'">'
       +'<div class="wiz-help">Default: <code>'+SP_LIST_NAME_DEFAULT+'</code> · Alle Geräte des Teams müssen denselben Namen verwenden</div>'
       +'<div class="wiz-warn">Beim ersten Setup wird die Liste mit 13 Spalten angelegt. Dazu muss der angemeldete User auf der Site das Recht haben, Listen zu erstellen (üblicherweise Site-Mitglied oder höher).</div>'
       +'<div id="wiz-list-result"></div>';
@@ -3266,7 +3416,7 @@ function spWizardRender(){
     } else {
       caseHtml='<div class="wiz-warn"><strong>Konflikt: '+localCount+' lokale + '+serverCount+' Server-Datensätze.</strong><br>'
         +'Wähle einen klaren Modus, um Datenverlust zu vermeiden:</div>'
-        +'<div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">'
+        +'<div style="display:flex;flex-direction:column;gap:var(--a0);margin-bottom:var(--a0)">'
         +'<button class="wiz-btn" onclick="spWizardFinish(\'pull\')">Server-Daten laden (lokale Daten verwerfen)</button>'
         +'<button class="wiz-btn" onclick="spWizardFinish(\'push\')">Lokale Daten hochladen (Server-Daten überschreiben)</button>'
         +'</div>'
@@ -3300,7 +3450,7 @@ async function spWizardTokenTest(){
       if(p.name)window.__teamsCtxName=p.name;
     }catch(e){}
     result.innerHTML='<div class="wiz-success">'+claims+'</div>'
-      +'<div style="margin-top:8px"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div>';
+      +'<div style="margin-top:var(--a0)"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div>';
   }catch(e){
     icon.className='wiz-test-icon fail';icon.textContent='✗';
     msg.textContent='Fehlgeschlagen';
@@ -3324,7 +3474,7 @@ async function spWizardSiteTest(){
     var siteId=await spLookupSite(host,path);
     WIZ.draft.hostname=host;WIZ.draft.sitePath=path;WIZ.draft.siteId=siteId;
     result.innerHTML='<div class="wiz-success">✓ Site gefunden.<br><code style="font-size:var(--s0)">'+siteId+'</code>'
-      +'<div style="margin-top:8px"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div></div>';
+      +'<div style="margin-top:var(--a0)"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div></div>';
   }catch(e){
     result.innerHTML='<div class="wiz-error"><strong>Site nicht gefunden:</strong> '+e.message+'</div>';
   }
@@ -3344,13 +3494,13 @@ async function spWizardListSetup(){
     if(lid){
       WIZ.draft.listId=lid;
       result.innerHTML='<div class="wiz-success">✓ Liste existiert bereits — wird wiederverwendet.<br><code style="font-size:var(--s0)">'+lid+'</code>'
-        +'<div style="margin-top:8px"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div></div>';
+        +'<div style="margin-top:var(--a0)"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div></div>';
     } else {
       result.innerHTML='<div class="wiz-info">Liste existiert nicht — wird angelegt …</div>';
       var newId=await spCreateList(name);
       WIZ.draft.listId=newId;
       result.innerHTML='<div class="wiz-success">✓ Liste erfolgreich angelegt mit Schema (13 Spalten).<br><code style="font-size:var(--s0)">'+newId+'</code>'
-        +'<div style="margin-top:8px"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div></div>';
+        +'<div style="margin-top:var(--a0)"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div></div>';
     }
   }catch(e){
     result.innerHTML='<div class="wiz-error"><strong>Fehler:</strong> '+e.message+'<br><br>'
@@ -3413,7 +3563,7 @@ async function spWizardRunTests(){
   SP.cfg=oldCfg;
   WIZ.testResults={ok:true,serverItemCount:serverItemCount};
   result.innerHTML='<div class="wiz-success">✓ Alle Tests OK · Liste enthält '+serverItemCount+' Datensätze'
-    +'<div style="margin-top:8px"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div></div>';
+    +'<div style="margin-top:var(--a0)"><button class="wiz-btn primary" onclick="spWizardNext()">Weiter →</button></div></div>';
 }
 
 async function spWizardFinish(mode){
@@ -3457,17 +3607,17 @@ function spRenderSettings(){
   if(!body)return;
   if(!SP.cfg){body.innerHTML='<div class="wiz-info">Noch nicht konfiguriert.</div>';return;}
   var lastTxt=SP.lastSync?new Date(SP.lastSync).toLocaleString('de-DE'):'—';
-  var statusTxt=SP.status==='cloud'?'✅ synchron':SP.status==='busy'?'⟳ läuft …':SP.status==='error'?('⚠ '+SP.statusMsg):'○ wartet';
+  var statusTxt=SP.status==='cloud'?'synchron':SP.status==='busy'?'⟳ läuft …':SP.status==='error'?('⚠ '+SP.statusMsg):'○ wartet';
   body.innerHTML=
     '<div class="wiz-step-title">Aktuelle Konfiguration</div>'
     +'<div class="wiz-test-row"><span class="wiz-test-icon ok">☁</span><span><strong>Site:</strong> <code>'+SP.cfg.sitePath+'</code></span></div>'
-    +'<div class="wiz-test-row"><span class="wiz-test-icon ok">📋</span><span><strong>Liste:</strong> <code>'+SP.cfg.listName+'</code></span></div>'
-    +'<div class="wiz-test-row"><span class="wiz-test-icon ok">⏱</span><span><strong>Status:</strong> '+statusTxt+'</span></div>'
-    +'<div class="wiz-test-row"><span class="wiz-test-icon ok">🕒</span><span><strong>Letzte Synchronisation:</strong> '+lastTxt+'</span></div>'
-    +'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:14px">'
+    +'<div class="wiz-test-row"><span class="wiz-test-icon ok">·</span><span><strong>Liste:</strong> <code>'+SP.cfg.listName+'</code></span></div>'
+    +'<div class="wiz-test-row"><span class="wiz-test-icon ok">·</span><span><strong>Status:</strong> '+statusTxt+'</span></div>'
+    +'<div class="wiz-test-row"><span class="wiz-test-icon ok">·</span><span><strong>Letzte Synchronisation:</strong> '+lastTxt+'</span></div>'
+    +'<div style="display:flex;gap:var(--a0);flex-wrap:wrap;margin-top:var(--a2)">'
     +'<button class="wiz-btn primary" onclick="spPullState();spCloseSettings()">⟳ Vom Server aktualisieren</button>'
     +'<button class="wiz-btn" onclick="spSyncToServer();spCloseSettings()">↑ Jetzt speichern</button>'
-    +'<button class="wiz-btn" onclick="spExportLocalJson()">📥 Lokal-Backup als JSON</button>'
+    +'<button class="wiz-btn" onclick="spExportLocalJson()">Lokal-Backup als JSON</button>'
     +'<button class="wiz-btn" onclick="spWizardOpen(\'reconfigure\');spCloseSettings()">⚙ Konfiguration ändern</button>'
     +'<button class="wiz-btn" onclick="spDisconnect()" style="border-color:var(--terra);color:var(--terra-d)">Verbindung trennen</button>'
     +'</div>';
