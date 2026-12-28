@@ -4,7 +4,7 @@
 
 Konzept & Design: P. Weins · realisiert mit Claude (Anthropic) · ©w1pet
 
-Stand dieser Notiz: 26.12.2026 · Version 19.2
+Stand dieser Notiz: 28.12.2026 · Version 19.3
 
 ---
 
@@ -14,6 +14,7 @@ Stand dieser Notiz: 26.12.2026 · Version 19.2
 - Jahrgänge 5–10, Förderschwerpunkte, Fristen laufender Verfahren
 - Rolle und Zuständigkeit je Jahrgang (SOPÄD, MPT, Lesezugang für Schulleitung und KOBSI)
 - Schuljahreswechsel: alle Jahrgänge und Klassen rücken um eins hoch (5a wird 6a), Jg. 10 wird verabschiedet; 30 Tage lang auf demselben Gerät rücknehmbar
+- Liste fürs Sekretariat als CSV zum Abgleich mit SchILD, mit Erinnerung je Quartal
 - Export als CSV, als JSON und als Aggregat ohne Namen
 
 Das Tool besteht aus **einer einzigen Datei** (`index.html`). Es braucht keinen Server, keine Installation und keine Anmeldung. Es ruft keine fremden Server auf, auch die Schrift ist in die Datei eingebettet.
@@ -63,6 +64,15 @@ Empfehlung für das Team: Jede zuständige Person sichert nach Änderungen ihren
 
 Vor jedem größeren Schritt (neue Version, Umzug, Schuljahreswechsel) den Gesamtstand sichern.
 
+## Liste fürs Sekretariat
+
+1. Zuerst den aktuellen Gesamtstand laden. Ausgegeben wird, was in diesem Browser steht.
+2. **Liste fürs Sekretariat** öffnen. Beim ersten Mal Mailadresse und Teams-Ordner eintragen; beides bleibt in diesem Browser.
+3. CSV herunterladen, in den geschützten Teams-Ordner legen, Mail öffnen und abschicken.
+4. **Als übermittelt vermerken**. Mit eingeschalteter Erinnerung meldet sich das Tool im nächsten Kalenderquartal wieder.
+
+Die Liste enthält Name, Klasse, Jahrgang, Förderschwerpunkte, Status und Aufhebung. Verdachtsfälle und Bemerkungen kommen nie hinein. Am besten macht das eine einzige Person, denn der Vermerk gilt nur für ihren Browser.
+
 ## Neue Version einspielen
 
 1. Alle sichern vorsorglich ihren Stand.
@@ -71,6 +81,10 @@ Vor jedem größeren Schritt (neue Version, Umzug, Schuljahreswechsel) den Gesam
 4. Nach ein bis zwei Minuten ist die neue Version online. Die Daten in den Browsern bleiben erhalten, solange die Adresse gleich bleibt.
 
 Danach laden alle die Seite einmal neu. Bis dahin arbeitet ein offenes Fenster mit der alten Version weiter.
+
+## Neu in 19.3
+
+- Liste fürs Sekretariat mit vorbereiteter Mail und Quartalserinnerung
 
 ## Neu in 19.2
 

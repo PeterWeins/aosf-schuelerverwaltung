@@ -34,8 +34,8 @@ nicht erfasst.
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>AO-SF Schülerverwaltung 19.2 · KUGESA</title>
-<meta name="version" content="19.2">
+<title>AO-SF Schülerverwaltung 19.3 · KUGESA</title>
+<meta name="version" content="19.3">
 <style>
 /* ════════════════════════════════════════════════════════════════
    AO-SF Schülerverwaltung · 19.0 Werkstatt — Kreide und Mattglas
@@ -47,6 +47,9 @@ nicht erfasst.
    Ausnahmen von Pattern 44: Tabelle, Filter und Formular folgen nur
    Schrift und Abständen; Handy.
    Logik, Speicherschlüssel und Formate sind gegenüber v18 unverändert.
+   19.3 (28.12.2026): Liste fürs Sekretariat als CSV zum
+   Abgleich mit SchILD, Mail vorbereiten, Erinnerung je Quartal.
+   Neuer Schlüssel: kugesa-aosf-sekretariat. Formate unverändert.
    19.2 (26.12.2026): „Ein Licht“ (K1–K6) und Familie nach
    Pattern 45. Behoben: Klasse rückt beim Schuljahreswechsel mit;
    Sicherung aus anderem Schuljahr bringt ihr Schuljahr mit; Löschmarken
@@ -899,6 +902,16 @@ button.stats-frist.krit{color:var(--krapp)}
 
 @media (prefers-contrast:more){:root{--kontur:var(--tinte)}}
 @media print{:is(#ein #licht,.kg-nav .nav-tab,.btn-pr,.btn-sc,.btn-cl,.btn-yr,.tb-mv,.tb-ed,.tb-dl,.wiz-btn,.jg-btn,.fsp-tog,.jg-chk button,.ico-btn,.ses-warn .btn-ses,.kg-tiles button.kg-tile,.kg-side .role-pill,.kg-side .sync-pill,button.stats-frist),input[type=checkbox]{box-shadow:none!important}}
+/* 19.3 */
+.modal.sek{max-height:calc(100vh - 2*var(--a2));overflow-y:auto}
+.modal.sek label{display:block;font-size:var(--s0);color:var(--ink-2);margin-bottom:var(--a0)}
+.modal.sek label.wahl{display:flex;gap:var(--a1);align-items:flex-start;color:var(--ink);font-size:var(--s1);line-height:1.5}
+.modal.sek label.wahl input{flex:none;margin:.3rem 0 0}
+.modal.sek input[type=text],.modal.sek input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:var(--s1);padding:var(--a0) var(--a1);border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin-bottom:var(--a2);min-height:2.5rem}
+.modal.sek input[type=radio]{accent-color:var(--eigen)}
+.modal.sek fieldset{border:0;padding:0;margin:var(--a2) 0}
+.modal.sek legend{padding:0;font-size:var(--s1);font-weight:500;margin-bottom:var(--a0)}
+.modal.sek button:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -909,7 +922,7 @@ button.stats-frist.krit{color:var(--krapp)}
 <aside class="kg-side kg-glas" id="sidekick" aria-label="Abschnitte der AO-SF-Übersicht">
   <div class="kg-marke">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M 16 4 A 12 12 0 1 0 24 26.5" fill="none" stroke="#2F3B45" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="26.5" r="2" fill="#7A2E26"/></svg>
-    <div><b>AO-SF</b><small>Schülerverwaltung · 19.2</small></div>
+    <div><b>AO-SF</b><small>Schülerverwaltung · 19.3</small></div>
   </div>
   <nav class="kg-nav" id="kg-nav" aria-label="Abschnitte"></nav>
   <div class="kg-side-block" id="sync-bar">
@@ -941,6 +954,7 @@ button.stats-frist.krit{color:var(--krapp)}
 <div class="ses-warn" id="ses-warn"></div>
 
 <div class="ses-warn" id="sj-hinweis"></div>
+<div class="ses-warn" id="sek-hinweis"></div>
 
 <div id="yr-modal" style="display:none;"></div>
 <div id="ro-modal" style="display:none;"></div>
@@ -950,6 +964,7 @@ button.stats-frist.krit{color:var(--krapp)}
   <span class="sec-title" id="sec-title"></span>
   <div style="display:flex;gap:var(--a0);flex-wrap:wrap;">
     <button class="btn-sc" onclick="exportCSV()" title="Exportiert genau die aktuell angezeigten Zeilen (Jahrgangsfilter und Suche wirken mit)">CSV exportieren</button>
+    <button class="btn-sc" onclick="openSekModal()" title="Bestandsliste als CSV zum Abgleich mit SchILD, einmal im Quartal">Liste fürs Sekretariat</button>
     <button class="btn-sc" onclick="exportAggregiert()" title="Nur Zahlen und Förderschwerpunkte je Jahrgang — keine Namen, keine Kürzel (datenschutzkonform)">Aggregiert</button>
     <button class="btn-sc" id="btn-json-save" onclick="exportJSON()" title="Volldaten als JSON-Backup für Sicherung oder Migration">JSON sichern</button>
     <button class="btn-sc" onclick="importJSONTrigger()" title="JSON-Backup wieder einlesen">JSON laden</button>
@@ -1019,7 +1034,7 @@ button.stats-frist.krit{color:var(--krapp)}
 
 <footer class="kg-foot" id="fuss">
   <p>Konzept &amp; Design: P. Weins &middot; realisiert mit Claude (Anthropic) &middot; &copy;w1pet</p>
-  <p>Le.pApP &middot; AO-SF Sch&uuml;lerverwaltung 19.2 &middot; &copy; 2026 P. Weins (w1pet) · MIT-Lizenz</p>
+  <p>Le.pApP &middot; AO-SF Sch&uuml;lerverwaltung 19.3 &middot; &copy; 2026 P. Weins (w1pet) · MIT-Lizenz</p>
   <p>Nutzen, verändern und weitergeben ist erlaubt, wenn der Urheber- und Lizenzhinweis erhalten bleibt. Der Name „Le.pApP“ ist davon nicht erfasst. <a href="https://github.com/PeterWeins/aosf-schuelerverwaltung/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenztext</a> · Schrift Jost: SIL Open Font License 1.1</p>
   <p>Die Eintr&auml;ge bleiben im Speicher dieses Browsers, solange keine SharePoint-Synchronisation eingerichtet ist. Ans GU-Team-Tool gehen nur Summen je Jahrgang, keine Namen und keine K&uuml;rzel.</p>
   <details>
@@ -1027,6 +1042,7 @@ button.stats-frist.krit{color:var(--krapp)}
     <ul>
       <li>Hier stehen besondere personenbezogene Daten (Art.&nbsp;9 DSGVO, &sect;&nbsp;120 SchulG NRW). F&uuml;r Sch&uuml;ler*innen m&ouml;glichst K&uuml;rzel verwenden.</li>
       <li>Nach einem Schuljahreswechsel bleibt der vorige Stand 30 Tage in diesem Browser, damit er sich zur&uuml;cknehmen l&auml;sst. Er enth&auml;lt auch den verabschiedeten Jg.&nbsp;10.</li>
+      <li>Die Liste f&uuml;rs Sekretariat enth&auml;lt Name, Klasse, F&ouml;rderschwerpunkte und Status der Bestandsliste, auf Wunsch auch laufende Verfahren. Verdachtsf&auml;lle und Bemerkungen kommen nie hinein. Das Tool verschickt nichts; Mailadresse und Ablageort bleiben in diesem Browser.</li>
       <li>Der Knopf &bdquo;Aggregiert&ldquo; und die Br&uuml;cke zum GU-Team-Tool enthalten nur Zahlen, F&ouml;rderschwerpunkte und Fristen je Jahrgang.</li>
       <li>Die Seite ruft keine fremden Server auf; auch die Schrift ist eingebettet. Gemeinsamer Stand entsteht &uuml;ber JSON-Dateien, nicht &uuml;ber eine Cloud.</li>
     </ul>
@@ -1422,7 +1438,7 @@ function acts(k,r){
   return'<td class="ac">'+mv+'<button class="tb-ed" onclick=\'editR("'+k+'","'+id+'")\'>Bearbeiten</button><button class="tb-dl" onclick=\'delR("'+k+'","'+id+'")\'>L\u00f6schen</button></td>';
 }
 
-function render(){renderNav();renderKopf();renderOv();renderSecTitle();renderStats();renderJg();renderFristBtn();renderTable();renderSessionWarning();renderRolePill();renderNeuBtn();renderSjHinweis();}
+function render(){renderNav();renderKopf();renderOv();renderSecTitle();renderStats();renderJg();renderFristBtn();renderTable();renderSessionWarning();renderRolePill();renderNeuBtn();renderSjHinweis();renderSekHinweis();}
 
 /* Wer nichts pflegen darf, braucht auch keinen Anlegen-Knopf. */
 function renderNeuBtn(){
@@ -1607,6 +1623,88 @@ function exportCSV(){
   else{hdr=["Name","Klasse","Jg","FSP","SOPAED","Aufhebung","Datum","Bemerkung"];cols=function(r){return[r.name,r.klasse,r.jg,(r.fsps||[]).join("/"),r.sopaed,r.aufArt,fmtD(r.aufDat),r.bemerkung];};}
   /* 19.1: Semikolon, damit deutsches Excel die Spalten trennt */
   ladeHerunter(csvDatei([hdr].concat(rows.map(cols))),"text/csv;charset=utf-8","AO-SF_"+k+"_"+heuteIso()+".csv");
+}
+
+/* ── 19.3: Liste fürs Sekretariat ────────────────────────────────
+   Einmal im Quartal geht die Bestandsliste als CSV ans Sekretariat, das
+   sie mit SchILD abgleicht. Hinein kommt nur, was dafür nötig ist:
+   keine Verdachtsfälle, keine Bemerkungen. Das Tool verschickt nichts.
+   Adresse und Ablageort bleiben in diesem Browser und stehen
+   bewusst nicht im Programm, denn der Programmtext ist öffentlich. ── */
+var SEK_KEY="kugesa-aosf-sekretariat";
+var FSP_LANG={LE:"Lernen",ES:"Emotionale und soziale Entwicklung",GE:"Geistige Entwicklung",KM:"Körperliche und motorische Entwicklung",HK:"Hören und Kommunikation",SQ:"Sprache",SE:"Sehen"};
+function sekCfg(){
+  var o={};try{o=JSON.parse(Store.getItem(SEK_KEY)||"{}")||{};}catch(e){}
+  return{an:String(o.an||""),name:String(o.name||""),ort:String(o.ort||""),weg:o.weg==="anhang"?"anhang":"ablage",vf:!!o.vf,erinnern:!!o.erinnern,
+    zuletzt:/^\d{4}-\d\d-\d\d$/.test(o.zuletzt)?o.zuletzt:""};
+}
+function sekMerke(teil){Store.setItem(SEK_KEY,JSON.stringify(Object.assign(sekCfg(),teil)));}
+function sekQuartal(iso){return iso.slice(0,4)+"-Q"+Math.ceil(Number(iso.slice(5,7))/3);}
+function sekQText(){var q=sekQuartal(heuteIso());return q.slice(6)+". Quartal "+q.slice(0,4);}
+function sekZeilen(vf){
+  var z=[],dat=function(d){return d?fmtD(d):"";};
+  (vf?["b","vf"]:["b"]).forEach(function(k){S.data[k].forEach(function(r){z.push({r:r,k:k});});});
+  z.sort(function(a,b){return a.r.jg-b.r.jg||String(a.r.klasse).localeCompare(String(b.r.klasse),"de",{numeric:true})||String(a.r.name).localeCompare(String(b.r.name),"de");});
+  return z.map(function(x){var r=x.r,b=x.k==="b",auf=b&&r.aufArt&&r.aufArt!=="keine";
+    return[r.name,r.klasse,r.jg,(r.fsps||[]).map(function(f){return FSP_LANG[f]||f;}).join(" / "),b?"festgestellt":"laufendes Verfahren",auf?r.aufArt:"",auf?dat(r.aufDat):""];});
+}
+/* „M. S.“, „MS“ oder ein einzelnes Wort lassen sich in SchILD nicht sicher zuordnen */
+function sekKuerzel(n){n=String(n||"").trim();return !/[A-Za-zÄÖÜäöüß]{2,}[^A-Za-zÄÖÜäöüß]+[A-Za-zÄÖÜäöüß]{2,}/.test(n);}
+function sekDatei(){return"AO-SF_Sekretariat_"+sekQuartal(heuteIso())+"_"+heuteIso()+".csv";}
+function sekMailText(c){
+  return"Hallo"+(c.name?" "+c.name:"")+",\n\ndie Liste der Schüler*innen mit sonderpädagogischem Unterstützungsbedarf für das "+sekQText()+" ist aktualisiert (Stand "+fmtD(heuteIso())+"). Kannst du sie bitte mit SchILD abgleichen?\n\n"
+    +(c.weg==="anhang"?"Die Datei hängt an dieser Mail.":"Die Datei „"+sekDatei()+"“ liegt "+(c.ort?"hier: "+c.ort:"im vereinbarten Ordner in Teams."))
+    +"\n\nBitte vertraulich behandeln und die Liste vom letzten Quartal löschen.\n\nVielen Dank und viele Grüße"+(ROLE.name?"\n"+ROLE.name:"");
+}
+function openSekModal(){
+  if(document.getElementById("sek-modal"))return;
+  var c=sekCfg();
+  document.body.insertAdjacentHTML("beforeend",'<div class="modal-overlay" id="sek-modal" onclick="if(event.target===this)closeSekModal()"><div class="modal sek" style="max-width:620px">'
+    +'<h2>Liste fürs Sekretariat</h2>'
+    +'<p>Alle Schüler*innen mit festgestelltem Bedarf als CSV zum Abgleich mit SchILD. Verdachtsfälle und Bemerkungen kommen nie hinein.</p>'
+    +'<label class="wahl"><input type="checkbox" id="sek-vf"'+(c.vf?" checked":"")+' onchange="sekMerke({vf:this.checked});sekStand()"> <span>Laufende AO-SF-Verfahren mit aufnehmen</span></label>'
+    +'<div id="sek-stand" role="status"></div>'
+    +'<fieldset><legend>Wie kommt die Datei ins Sekretariat?</legend>'
+    +'<label class="wahl"><input type="radio" name="sek-weg" value="ablage"'+(c.weg==="ablage"?" checked":"")+' onchange="sekWeg(this.value)"> <span>Über einen geschützten Teams-Ordner, die Mail sagt nur Bescheid</span></label>'
+    +'<label class="wahl"><input type="radio" name="sek-weg" value="anhang"'+(c.weg==="anhang"?" checked":"")+' onchange="sekWeg(this.value)"> <span>Als Anhang der Mail (nur, wenn die Schulleitung das so festgelegt hat)</span></label></fieldset>'
+    +'<div id="sek-ort-feld"><label for="sek-ort">Ordner oder Link in Teams (darf leer bleiben)</label><input type="text" id="sek-ort" autocomplete="off" value="'+esc(c.ort)+'" oninput="sekMerke({ort:this.value.trim()})"></div>'
+    +'<label for="sek-an">Mailadresse des Sekretariats</label><input type="email" id="sek-an" autocomplete="off" value="'+esc(c.an)+'" oninput="sekMerke({an:this.value.trim()})">'
+    +'<label for="sek-name">Name für die Anrede (darf leer bleiben)</label><input type="text" id="sek-name" autocomplete="off" maxlength="60" value="'+esc(c.name)+'" oninput="sekMerke({name:this.value.trim()})">'
+    +'<label class="wahl"><input type="checkbox" id="sek-er"'+(c.erinnern?" checked":"")+' onchange="sekMerke({erinnern:this.checked});renderSekHinweis()"> <span>In jedem Quartal hier daran erinnern</span></label>'
+    +'<p id="sek-info" role="status">'+(c.zuletzt?"Zuletzt übermittelt am "+fmtD(c.zuletzt)+".":"Von diesem Browser aus noch nicht übermittelt.")+' Das Tool verschickt nichts von selbst.</p>'
+    +'<div class="modal-ft"><button class="btn-sc" onclick="closeSekModal()">Schließen</button><button class="btn-pr" id="sek-csv" onclick="sekHolen()">1 · CSV herunterladen</button><button class="btn-sc" onclick="sekMail()">2 · Mail öffnen</button><button class="btn-sc" onclick="sekErledigt()">3 · Als übermittelt vermerken</button></div></div></div>');
+  sekStand();sekWeg(c.weg);
+}
+function closeSekModal(){var e=document.getElementById("sek-modal");if(e)e.remove();}
+function sekWeg(w){sekMerke({weg:w});document.getElementById("sek-ort-feld").style.display=w==="ablage"?"":"none";}
+function sekStand(){
+  var z=sekZeilen(sekCfg().vf),je=JGS.map(function(j){return"Jg. "+j+": "+z.filter(function(x){return x[2]===j;}).length;}).join(" · ");
+  var k=z.filter(function(x){return sekKuerzel(x[0]);}).length,ohne=z.filter(function(x){return!x[3];}).length;
+  document.getElementById("sek-csv").disabled=!z.length;
+  document.getElementById("sek-stand").innerHTML='<p><strong>'+z.length+(z.length===1?' Eintrag':' Einträge')+'</strong><br>'+je+'</p>'
+    +(z.length?'<div class="warn">Ausgegeben wird, was in diesem Browser steht. Fehlt ein Jahrgang, lade zuerst den aktuellen Gesamtstand.'
+    +(k?'<br><strong>Bei '+k+(k===1?' Eintrag steht':' Einträgen steht')+' offenbar nur ein Kürzel.</strong> Damit kann das Sekretariat das Kind in SchILD nicht sicher finden.':'')
+    +(ohne?'<br>Ohne Förderschwerpunkt: '+ohne:'')+'</div>':'');
+}
+function sekHolen(){
+  var z=sekZeilen(sekCfg().vf);if(!z.length)return;
+  ladeHerunter(csvDatei([["Name","Klasse","Jahrgang","Förderschwerpunkte","Status","Aufhebung","Aufhebung ab"]].concat(z)),"text/csv;charset=utf-8",sekDatei());
+  document.getElementById("sek-info").textContent="„"+sekDatei()+"“ ist heruntergeladen. "+(sekCfg().weg==="anhang"?"Öffne jetzt die Mail und hänge die Datei von Hand an.":"Lege sie in den Teams-Ordner und öffne dann die Mail.")+" Lösche die Datei danach aus dem Ordner „Downloads“.";
+}
+function sekMail(){
+  var c=sekCfg(),f=document.getElementById("sek-an"),i=document.getElementById("sek-info");
+  if(!c.an||!f.checkValidity()){i.textContent="Bitte zuerst eine vollständige Mailadresse eintragen.";f.focus();return;}
+  var a=document.createElement("a");
+  a.href="mailto:"+encodeURIComponent(c.an).replace(/%40/g,"@")+"?subject="+encodeURIComponent("Liste Unterstützungsbedarf, "+sekQText())+"&body="+encodeURIComponent(sekMailText(c).replace(/\n/g,"\r\n"));
+  document.body.appendChild(a);a.click();a.remove();
+  i.textContent="Dein Mailprogramm sollte sich öffnen. "+(c.weg==="anhang"?"Hänge die CSV-Datei von Hand an, das kann der Browser nicht. ":"")+"Nach dem Abschicken hier „Als übermittelt vermerken“ wählen.";
+}
+function sekErledigt(){sekMerke({zuletzt:heuteIso()});closeSekModal();renderSekHinweis();spToast("Übermittlung für das "+sekQText()+" vermerkt","success");}
+function renderSekHinweis(){
+  var el=document.getElementById("sek-hinweis");if(!el)return;
+  var c=sekCfg(),faellig=c.erinnern&&S.data.b.length&&(!c.zuletzt||sekQuartal(c.zuletzt)!==sekQuartal(heuteIso()));
+  el.className="ses-warn"+(faellig?" on":"");
+  el.innerHTML=faellig?'<span class="ses-tx"><strong>Liste fürs Sekretariat ist fällig.</strong> Für das '+sekQText()+' ist noch keine Übermittlung vermerkt.</span><span class="ses-ac"><button class="btn-ses" onclick="openSekModal()">Liste vorbereiten</button></span>':"";
 }
 
 async function moveRec(from,id,ziel){
@@ -3712,6 +3810,7 @@ document.addEventListener('keydown',function(e){
     if(document.getElementById('cfg-overlay').classList.contains('open')){spCloseSettings();return;}
     if(document.getElementById('wiz-overlay').classList.contains('open')){spWizardClose();return;}
     var tm=document.getElementById('tm-modal'),ro=document.getElementById('ro-modal');
+    if(document.getElementById('sek-modal')){closeSekModal();return;}
     if(document.getElementById('exp-modal')){closeExportModal();return;}
     if(tm){closeTeamImportModal();return;}
     if(ro&&ro.style.display==='block'){closeRoleModal();return;}
